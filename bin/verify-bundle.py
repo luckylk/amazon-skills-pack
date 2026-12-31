@@ -9,6 +9,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _configure_stdio() -> None:
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
+_configure_stdio()
 BUNDLE = ROOT / "bundle"
 MANIFEST = ROOT / "manifest" / "BUNDLE_SHA256.txt"
 

@@ -105,7 +105,7 @@ class S2EntryIncrementTest(unittest.TestCase):
         data = json.loads(r.stdout)
         self.assertTrue(data["ok"])
         self.assertEqual([c["id"] for c in data["chains"]], [CHAIN_ID])
-        self.assertEqual(data["plugin"]["version"], "0.2.0")
+        self.assertEqual(data["plugin"]["version"], "0.2.1")
         self.assertGreaterEqual(data["chains"][0]["required_reads_count"], 10)
         self.assertGreaterEqual(data["chains"][0]["stop_point_anchors_count"], 5)
         self.assertIn("不定义业务步骤", data["notice"])

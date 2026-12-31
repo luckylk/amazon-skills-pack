@@ -13,6 +13,6 @@ orca orchestration worker-start --environment local --agent claude --worktree cu
 如果 `--worktree current` 不被接受：先执行 `orca worktree ps --json`，取你当前 Bot 工作区的 `address.worktree` 代入 `--worktree`（不要新建或修改工作区）。启动后等待 worker_done，把 Claude 最后回复原文转给我；遇到原包待审核停点请原样展示，不要替我批准或豁免；若启动失败，原样报告错误，不要伪造结果。
 
 本地只读核对命令（可选，不修改原 run）：
-  python3 -I -B "__TRIAL_DIR__/bin/amazon-skills-cli" resume --project "__PROJECT__" --store-dir "__STORE_DIR__"
-  python3 -I -B "__TRIAL_DIR__/bin/amazon-skills-cli" pending --project "__PROJECT__" --store-dir "__STORE_DIR__"
-  python3 -I -B "__TRIAL_DIR__/bin/amazon-skills-cli" reports --project "__PROJECT__" --store-dir "__STORE_DIR__"
+  __CLI_CMD__ resume --project "__PROJECT__" --store-dir "__STORE_DIR__"
+  __CLI_CMD__ pending --project "__PROJECT__" --store-dir "__STORE_DIR__"
+  __CLI_CMD__ reports --project "__PROJECT__" --store-dir "__STORE_DIR__"

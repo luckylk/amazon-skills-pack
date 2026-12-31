@@ -85,6 +85,17 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _plugin_version() -> str:
+    try:
+        data = json.loads((PLUGIN_ROOT / "orca-plugin.json").read_text(encoding="utf-8"))
+        version = data.get("version")
+        if isinstance(version, str) and version:
+            return version
+    except Exception:  # noqa: BLE001
+        pass
+    return "0.2.1"
+
+
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -338,7 +349,7 @@ def list_skills() -> dict[str, Any]:
         "ok": True,
         "package": {
             "name": "amazon-skills-pack",
-            "version": "0.2.0",
+            "version": _plugin_version(),
             "bundle_root": "bundle",
             "read_only": True,
         },

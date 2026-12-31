@@ -1,7 +1,7 @@
 {
   "plugin": {
     "id": "amazon-skills-pack",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "manifestVersion": 2,
     "execution": "declarative"
   },
@@ -36,5 +36,18 @@
       "prompts/试用口令-S2兼容增量.md 与中文说明/验证记录"
     ],
     "bundle_unchanged": true
+  },
+  "patch_0_2_1": {
+    "from": "0.2.0",
+    "scope": "跨平台兼容修复（Windows/macOS/Linux），MCP 改用 Node.js 零依赖实现",
+    "changes": [
+      "orca-plugin.json: contributes.mcpServers command 由 python3 改为 node -e <内嵌 Node bootstrap>",
+      "mcp/server.js + mcp/bootstrap.js: Node.js 只读 MCP 服务与跨平台插件目录定位（Windows APPDATA/LOCALAPPDATA、macOS Application Support、Linux XDG/.config、ORCA_USER_DATA_PATH）",
+      "mcp/bootstrap.py: 同步跨平台目录探测与中英文诊断（保留供 Python 直接调用）",
+      "UTF-8 标准输出/BOM 安全读取；POSIX sh 启动器与 .cmd 包装；Node 版 CLI/verify/prepare_trial（只读命令无需 Python）",
+      "bundle/ 263 个原版文件保持不变"
+    ],
+    "bundle_unchanged": true,
+    "new_mcp_runtime": "node >= 12 (tested Linux Node 24; Windows/macOS path logic simulated + unit-tested)"
   }
 }

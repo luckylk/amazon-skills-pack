@@ -30,6 +30,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -158,6 +159,13 @@ def _unquote(value: str) -> Any:
     if value in ("true", "false"):
         return value == "true"
     return value
+
+
+def _cli_command() -> str:
+    """Command the generated worker spec should call on this machine (no python3 assumption)."""
+    py = Path(sys.executable or "python3").as_posix()
+    cli = (PLUGIN_ROOT / "bin" / "amazon-skills-cli").as_posix()
+    return f'"{py}" -I -B "{cli}"'
 
 
 def _plugin_info() -> dict[str, Any]:
@@ -700,6 +708,7 @@ def select_chain(chain_id: str, project: str, run_dir: str, store_dir: str) -> d
         "__CHAIN_ID__": chain_id,
         "__SPEC_FILE__": str(spec_path),
         "__PLUGIN_VERSION__": str(_plugin_info().get("version")),
+        "__CLI_CMD__": _cli_command(),
     }
     spec_text = _render_template("claude-worker-spec-s2.template.txt", mapping)
     bot_text = _render_template("bot-message-s2.template.txt", mapping)

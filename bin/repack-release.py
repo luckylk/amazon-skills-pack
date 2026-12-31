@@ -17,8 +17,27 @@ import hashlib
 import json
 import os
 import stat
+import sys
 import zipfile
 from pathlib import Path
+
+
+def _configure_stdio() -> None:
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
+def _is_executable(path: Path, rel: str) -> bool:
+    """Preserve Unix +x; on Windows (no POSIX +x bit) use EXECUTABLE_REL."""
+    if os.name == "nt":
+        return rel in EXECUTABLE_REL
+    try:
+        return bool(path.stat().st_mode & stat.S_IXUSR)
+    except OSError:
+        return False
 
 SKIP_DIRS = {".git", ".orca", "__pycache__", ".pytest_cache", ".mypy_cache"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
@@ -32,6 +51,27 @@ GENERATED_REL = {
     "mcp/claude-mcp-config.json",
 }
 FIXED_DATE = (2026, 1, 1, 0, 0, 0)
+
+EXECUTABLE_REL = {
+    "bin/amazon-skills-cli",
+    "bin/amazon-skills-cli.js",
+    "bin/build-embed.py",
+    "bin/export-github.py",
+    "bin/prepare-trial.sh",
+    "bin/prepare_trial.js",
+    "bin/prepare_trial.py",
+    "bin/repack-release.py",
+    "bin/run-mcp-server",
+    "bin/verify-bundle.js",
+    "bin/verify-bundle.py",
+    "bot/make-bot-message.sh",
+    "mcp/bootstrap.js",
+    "mcp/bootstrap.py",
+    "mcp/server.js",
+    "mcp/server.py",
+    "tests/test_cross_platform.py",
+    "tests/test_readonly_entry.py",
+}
 
 
 def collect_files(plugin: Path) -> list[Path]:
@@ -52,6 +92,7 @@ def collect_files(plugin: Path) -> list[Path]:
 
 
 def main() -> int:
+    _configure_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--plugin", required=True)
     ap.add_argument("--out", required=True)
@@ -70,8 +111,7 @@ def main() -> int:
         for p in files:
             rel = p.relative_to(plugin).as_posix()
             arcname = f"{name}/{rel}"
-            st = p.stat()
-            mode = 0o755 if (st.st_mode & stat.S_IXUSR) else 0o644
+            mode = 0o755 if _is_executable(p, rel) else 0o644
             zi = zipfile.ZipInfo(filename=arcname, date_time=FIXED_DATE)
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.create_system = 3

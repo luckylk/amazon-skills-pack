@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -211,15 +212,19 @@ class ReadonlyEntryTest(unittest.TestCase):
 
     def test_bootstrap_locates_installed_layout(self):
         manifest = json.loads((ROOT / "orca-plugin.json").read_text(encoding="utf-8"))
-        args = manifest["contributes"]["mcpServers"][0]["args"]
-        self.assertEqual(manifest["contributes"]["mcpServers"][0]["command"], "python3")
-        self.assertEqual(args[0], "-I")
-        self.assertEqual(args[1], "-B")
-        self.assertEqual(args[2], "-c")
-        self.assertNotIn("/home/", args[3])
-        self.assertNotIn("/tmp/", args[3])
+        server = manifest["contributes"]["mcpServers"][0]
+        args = server["args"]
+        self.assertEqual(server["command"], "node")
+        self.assertEqual(args[0], "-e")
+        self.assertEqual(len(args), 2)
+        self.assertNotIn("/home/", args[1])
+        self.assertNotIn("/tmp/", args[1])
+        self.assertNotIn("C:\\", args[1])
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed on this machine")
         with tempfile.TemporaryDirectory(prefix="askp-home-") as td:
-            cfg = Path(td) / ".config" / "orca" / "plugins" / "local.amazon-skills-pack"
+            cfg = Path(td) / ".config" / "orca" / "plugins" / "luckylk.amazon-skills-pack"
             h = cfg / ("a" * 64)
             h.parent.mkdir(parents=True, exist_ok=True)
             os.symlink(ROOT, h)
@@ -229,7 +234,7 @@ class ReadonlyEntryTest(unittest.TestCase):
                 "HOME": td,
                 "XDG_CONFIG_HOME": str(Path(td) / ".config"),
             }
-            p = start_mcp(env=env, command=["python3", *args])
+            p = start_mcp(env=env, command=[node, *args])
             try:
                 init = rpc(p, {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}})
                 self.assertEqual(init["result"]["protocolVersion"], "2024-11-05")

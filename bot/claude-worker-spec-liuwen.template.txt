@@ -5,10 +5,10 @@ __TRIAL_DIR__
 
 【唯一取阅入口（禁止凭记忆复述规则）】
 - 命令行入口（与随包 MCP 同源、只读）：
-  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" list
-  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" guide <skill-id>
-  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" read <skill-id> [技能内相对路径]
-  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" bundle-read "03_口令台/口令_新手选品引导_六问定锚.md"
+  __CLI_CMD__ list
+  __CLI_CMD__ guide <skill-id>
+  __CLI_CMD__ read <skill-id> [技能内相对路径]
+  __CLI_CMD__ bundle-read "03_口令台/口令_新手选品引导_六问定锚.md"
 - 如宿主已连接随包 stdio MCP，等价工具名为 list_skills / build_skill_guide / read_skill / read_bundle。
 - 入口返回 JSON，含 path、sha256、line_count、range，可作为“实际读取原版文件”的证据。
 

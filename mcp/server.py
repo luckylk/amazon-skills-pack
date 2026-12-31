@@ -19,14 +19,42 @@ if str(PLUGIN_ROOT / "lib") not in sys.path:
 import skillpack  # noqa: E402
 
 SERVER_NAME = "amazon-skills-pack"
-SERVER_VERSION = "0.2.0"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 
+def _server_version() -> str:
+    try:
+        data = json.loads((PLUGIN_ROOT / "orca-plugin.json").read_text(encoding="utf-8"))
+        version = data.get("version")
+        if isinstance(version, str) and version:
+            return version
+    except Exception:  # noqa: BLE001
+        pass
+    return "0.2.1"
+
+
+SERVER_VERSION = _server_version()
+
+
+def _configure_stdio() -> None:
+    """Keep stderr/stdio UTF-8 on Windows (default locale is often cp936/cp1252)."""
+    for stream in (sys.stderr,):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def _write_message(payload: dict) -> None:
-    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    sys.stdout.write(data + "\n")
-    sys.stdout.flush()
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+    # Write UTF-8 bytes with LF line endings even when stdout is a Windows text pipe.
+    out = getattr(sys.stdout, "buffer", None)
+    if out is not None:
+        out.write(data.encode("utf-8"))
+        out.flush()
+    else:
+        sys.stdout.write(data)
+        sys.stdout.flush()
 
 
 def _result(req_id, result: dict) -> None:
@@ -55,7 +83,15 @@ def _read_message(stream) -> dict | None:
                 h = stream.readline()
                 if not h or h in (b"\r\n", b"\n"):
                     break
-            body = stream.read(length)
+            chunks: list[bytes] = []
+            remaining = length
+            while remaining > 0:
+                chunk = stream.read(remaining)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                remaining -= len(chunk)
+            body = b"".join(chunks)
             try:
                 return json.loads(body.decode("utf-8"))
             except Exception as exc:  # noqa: BLE001
@@ -154,6 +190,7 @@ def _handle(message: dict) -> None:
 
 
 def main() -> int:
+    _configure_stdio()
     stream = sys.stdin.buffer
     while True:
         message = _read_message(stream)
