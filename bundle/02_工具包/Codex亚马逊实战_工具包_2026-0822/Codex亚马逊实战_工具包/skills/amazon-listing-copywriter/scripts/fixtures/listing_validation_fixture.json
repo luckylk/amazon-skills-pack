@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "blacklist_terms": ["miracle", "medical grade"],
+  "skus": [
+    {
+      "sku": "DEMO-DRAWER-DIVIDER-WHITE",
+      "title": "NOVA Adjustable Drawer Divider, White",
+      "item_highlights": "Adjustable fit; tool-free setup; office drawer organization",
+      "bullets": [
+        "ADJUSTABLE FIT: Helps separate everyday office supplies in compatible drawers."
+      ],
+      "search_terms": "desk drawer organizer adjustable divider office storage"
+    }
+  ]
+}

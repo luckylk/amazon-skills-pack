@@ -1,0 +1,146 @@
+{
+  "schema": "amazon-skills-pack/entry-chains/v1",
+  "notice": "只读导航索引：列出本增量唯一验证的链路要读的原版文件、原文停点锚句与读取顺序。所有业务规则、门槛、停顿点、审核要求与交付契约均以 bundle 内原 SKILL.md / references / 契约原文为准；本文件不定义业务步骤、不改写原包模板、不设任何业务阈值，也不执行原包脚本或校验器。",
+  "chains": [
+    {
+      "id": "gou131-history-sif-s2",
+      "title": "狗131 历史 SIF 单源 S2（词库 → Listing）",
+      "description": "只读导航：串联原版总控（amazon-salon-workflow）与 S2 路径、SIF 单源关键词 Skill（amazon-sif-keyword-research）、共享词库契约目录（_keyword_system_contract）、Listing 文案 Skill（amazon-listing-copywriter）及历史 S2 使用的 HTML 渲染 Skill（github-tabler-html-report）。只读取原 SKILL.md、references 与契约，按原包停点暂停；不重算词库/文案、不替代校验器、不生成业务模板。",
+      "required_reads": [
+        {
+          "skill": "amazon-salon-workflow",
+          "path": "SKILL.md",
+          "role": "总控原文：进度、阶段闸门、续跑口令、审核停点、_NEXT_ 交接"
+        },
+        {
+          "skill": "amazon-salon-workflow",
+          "path": "references/s2-keyword-copy-path.md",
+          "role": "S2 路径原文：六步、三文件夹自动检测、MCP 增强、S2→S3 闸门"
+        },
+        {
+          "skill": "amazon-sif-keyword-research",
+          "path": "SKILL.md",
+          "role": "SIF 单源词库 Skill 原文：Step 0–9、数量守恒、P0/P1、Handoff"
+        },
+        {
+          "skill": "amazon-sif-keyword-research",
+          "path": "references/sif_source_contract.md",
+          "role": "SIF 来源字段与诊断契约：17 字段、Sheet2、集中度、季节窗口、CVR 边界"
+        },
+        {
+          "skill": "_keyword_system_contract",
+          "path": "README.md",
+          "role": "共享词库契约目录说明（非第四个关键词 Skill）"
+        },
+        {
+          "skill": "_keyword_system_contract",
+          "path": "references/keyword_package_2_contract.md",
+          "role": "Keyword Package 2.0 统一契约：来源隔离、MCP 真实性、守恒、分池、Demo 边界"
+        },
+        {
+          "skill": "_keyword_system_contract",
+          "path": "templates/keyword_package_2.schema.json",
+          "role": "原版词包 schema（仅读取，不复制/不改写）"
+        },
+        {
+          "skill": "_keyword_system_contract",
+          "path": "templates/keyword_package_2.template.yaml",
+          "role": "原版词包模板（仅读取，不复制/不改写）"
+        },
+        {
+          "skill": "_keyword_system_contract",
+          "path": "templates/keyword_package_selection.template.yaml",
+          "role": "原版词包选择模板（仅读取，不复制/不改写）"
+        },
+        {
+          "skill": "amazon-listing-copywriter",
+          "path": "SKILL.md",
+          "role": "Listing 文案 Skill 原文：写作硬规则、9 段骨架、四联账本、验证器与 Handoff"
+        },
+        {
+          "skill": "amazon-listing-copywriter",
+          "path": "references/listing-conversion-system.md",
+          "role": "Listing 转化系统原文"
+        },
+        {
+          "skill": "amazon-listing-copywriter",
+          "path": "references/amazon-title-policy-2026.md",
+          "role": "标题政策原文"
+        },
+        {
+          "skill": "amazon-listing-copywriter",
+          "path": "references/cosmo-intent-relations.md",
+          "role": "意图关系原文"
+        },
+        {
+          "skill": "amazon-listing-copywriter",
+          "path": "references/competitive-copy-methodology.md",
+          "role": "竞品文案方法原文"
+        },
+        {
+          "skill": "github-tabler-html-report",
+          "path": "SKILL.md",
+          "role": "历史 S2 使用的 HTML 渲染 Skill 原文（原包路由以其原文为准）"
+        },
+        {
+          "toolkit_path": "templates/html_report_contract.yaml",
+          "role": "原版 HTML 报告契约（仅读取，不复制/不改写）"
+        },
+        {
+          "toolkit_path": "templates/keyword_report_layout.md",
+          "role": "原版词库报告布局（仅读取，不复制/不改写）"
+        }
+      ],
+      "stop_point_anchors": [
+        {
+          "label": "S2 步骤② 用户导词表停顿（三文件夹自动检测）",
+          "skill": "amazon-salon-workflow",
+          "path": "SKILL.md",
+          "contains": "⏸ **三文件夹自动检测**"
+        },
+        {
+          "label": "S2 路径步骤② 停顿：用户导词表",
+          "skill": "amazon-salon-workflow",
+          "path": "references/s2-keyword-copy-path.md",
+          "contains": "⏸ 用户导词表"
+        },
+        {
+          "label": "阶段闸门：有 ❌ 不得自动进入下一阶段，必须补齐或用户显式豁免",
+          "skill": "amazon-salon-workflow",
+          "path": "SKILL.md",
+          "contains": "有 ❌ 时不得自动进入下一阶段"
+        },
+        {
+          "label": "续跑前先检查上一阶段闸门",
+          "skill": "amazon-salon-workflow",
+          "path": "SKILL.md",
+          "contains": "用户说「继续」时，先检查上一阶段闸门"
+        },
+        {
+          "label": "S2→S3 闸门（有 ❌ 不得进 S3）",
+          "skill": "amazon-salon-workflow",
+          "path": "references/s2-keyword-copy-path.md",
+          "contains": "有 ❌ 不得进 S3"
+        },
+        {
+          "label": "SIF 数量守恒失败不得 handoff",
+          "skill": "amazon-sif-keyword-research",
+          "path": "SKILL.md",
+          "contains": "守恒失败不得 handoff"
+        },
+        {
+          "label": "SIF Handoff 停点",
+          "skill": "amazon-sif-keyword-research",
+          "path": "SKILL.md",
+          "contains": "## Handoff"
+        },
+        {
+          "label": "S4 广告策略审核 ①：你拍板 strategy_review.yaml（历史待审引用）",
+          "skill": "amazon-salon-workflow",
+          "path": "SKILL.md",
+          "contains": "| **审核 ①** | 你拍板 |"
+        }
+      ]
+    }
+  ]
+}

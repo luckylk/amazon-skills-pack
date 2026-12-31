@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""CLI entry to the same read-only skill access as the bundled MCP server.
+
+Usage:
+  python3 -I bin/amazon-skills-cli list [--json]
+  python3 -I bin/amazon-skills-cli guide <skill>
+  python3 -I bin/amazon-skills-cli read <skill> [path] [--start N] [--end N] [--numbered]
+  python3 -I bin/amazon-skills-cli bundle-read <bundle-relative-path> [--start N] [--end N] [--numbered]
+
+0.2.0 local structured JSON entry (S2 compatibility increment):
+  python3 -I bin/amazon-skills-cli chains
+  python3 -I bin/amazon-skills-cli select <chain-id> --project <id> --run-dir <dir> --store-dir <dir>
+  python3 -I bin/amazon-skills-cli pending --project <id> --store-dir <dir>
+  python3 -I bin/amazon-skills-cli decide --project <id> --store-dir <dir> --review-id <id> (--user-reply '<text>' | --user-reply-file <path>) [--message-id <id>]
+  python3 -I bin/amazon-skills-cli resume --project <id> --store-dir <dir>
+  python3 -I bin/amazon-skills-cli reports --project <id> --store-dir <dir> [--search <text>] [--ext .md]
+  python3 -I bin/amazon-skills-cli report-read --project <id> --store-dir <dir> --path <run-relative> [--start N] [--end N] [--numbered]
+
+Output is JSON (UTF-8, indented). Errors are JSON on stderr with exit code 2.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+PLUGIN_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PLUGIN_ROOT / "lib"))
+import skillpack  # noqa: E402
+import entrypack  # noqa: E402
+
+
+def _emit(obj, stream=sys.stdout) -> None:
+    stream.write(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="amazon-skills-cli", add_help=True)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list")
+    p_guide = sub.add_parser("guide")
+    p_guide.add_argument("skill")
+    p_read = sub.add_parser("read")
+    p_read.add_argument("skill")
+    p_read.add_argument("path", nargs="?")
+    p_read.add_argument("--start", type=int)
+    p_read.add_argument("--end", type=int)
+    p_read.add_argument("--numbered", action="store_true")
+    p_bundle = sub.add_parser("bundle-read")
+    p_bundle.add_argument("path")
+    p_bundle.add_argument("--start", type=int)
+    p_bundle.add_argument("--end", type=int)
+    p_bundle.add_argument("--numbered", action="store_true")
+    sub.add_parser("chains")
+    p_select = sub.add_parser("select")
+    p_select.add_argument("chain")
+    p_select.add_argument("--project", required=True)
+    p_select.add_argument("--run-dir", required=True)
+    p_select.add_argument("--store-dir", required=True)
+    p_pending = sub.add_parser("pending")
+    p_pending.add_argument("--project", required=True)
+    p_pending.add_argument("--store-dir", required=True)
+    p_decide = sub.add_parser("decide")
+    p_decide.add_argument("--project", required=True)
+    p_decide.add_argument("--store-dir", required=True)
+    p_decide.add_argument("--review-id", required=True)
+    reply_group = p_decide.add_mutually_exclusive_group(required=True)
+    reply_group.add_argument("--user-reply")
+    reply_group.add_argument("--user-reply-file")
+    p_decide.add_argument("--message-id")
+    p_resume = sub.add_parser("resume")
+    p_resume.add_argument("--project", required=True)
+    p_resume.add_argument("--store-dir", required=True)
+    p_reports = sub.add_parser("reports")
+    p_reports.add_argument("--project", required=True)
+    p_reports.add_argument("--store-dir", required=True)
+    p_reports.add_argument("--search")
+    p_reports.add_argument("--ext")
+    p_report_read = sub.add_parser("report-read")
+    p_report_read.add_argument("--project", required=True)
+    p_report_read.add_argument("--store-dir", required=True)
+    p_report_read.add_argument("--path", required=True)
+    p_report_read.add_argument("--start", type=int)
+    p_report_read.add_argument("--end", type=int)
+    p_report_read.add_argument("--numbered", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        if args.cmd == "list":
+            result = skillpack.list_skills()
+        elif args.cmd == "guide":
+            result = skillpack.build_skill_guide(args.skill)
+        elif args.cmd == "read":
+            result = skillpack.read_skill(args.skill, args.path, args.start, args.end, args.numbered)
+        elif args.cmd == "bundle-read":
+            result = skillpack.read_bundle(args.path, args.start, args.end, args.numbered)
+        elif args.cmd == "chains":
+            result = entrypack.list_chains()
+        elif args.cmd == "select":
+            result = entrypack.select_chain(args.chain, args.project, args.run_dir, args.store_dir)
+        elif args.cmd == "pending":
+            result = entrypack.pending_view(args.project, args.store_dir)
+        elif args.cmd == "decide":
+            if args.user_reply_file is not None:
+                try:
+                    user_reply = Path(args.user_reply_file).read_text(encoding="utf-8")
+                except OSError as exc:
+                    raise skillpack.PackError("E_ARGS", f"cannot read user reply file: {type(exc).__name__}")
+            else:
+                user_reply = args.user_reply
+            result = entrypack.record_decision(args.project, args.store_dir, args.review_id, user_reply, args.message_id)
+        elif args.cmd == "resume":
+            result = entrypack.resume(args.project, args.store_dir)
+        elif args.cmd == "reports":
+            result = entrypack.list_reports(args.project, args.store_dir, args.search, args.ext)
+        elif args.cmd == "report-read":
+            result = entrypack.read_report(
+                args.project, args.store_dir, args.path, args.start, args.end, args.numbered
+            )
+        else:
+            raise skillpack.PackError("E_ARGS", f"unknown command: {args.cmd}")
+    except skillpack.PackError as exc:
+        _emit(exc.as_dict(), sys.stderr)
+        return 2
+    _emit(result)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

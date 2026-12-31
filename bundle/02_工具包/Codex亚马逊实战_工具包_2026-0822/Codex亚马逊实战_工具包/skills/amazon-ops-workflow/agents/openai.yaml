@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon 运营总控"
+  short_description: "编排新品老品广告供应链与巡检的可追溯亚马逊运营闭环系统"
+  default_prompt: "Use $amazon-ops-workflow to route and manage a traceable Amazon operations workflow with the advertising closed loop."

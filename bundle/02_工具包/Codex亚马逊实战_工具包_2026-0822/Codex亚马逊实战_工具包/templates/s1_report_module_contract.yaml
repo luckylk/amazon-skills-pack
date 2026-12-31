@@ -1,0 +1,270 @@
+schema_version: "1.0"
+name: S1 选品可行性报告 · 固定模块契约
+edition: salon-v2
+created: "2026-08-10"
+
+purpose: >
+  把 `生成报告/阶段_S1_选品可行性研究报告.md` 的**板块、顺序和每块必含要素**钉死，
+  让每次跑出来的东西形状一致、可预期、可机检。
+
+  为什么要这个：既有 `report_depth_and_demo_policy.md` 只管**深度**（行数、表行数、
+  取数下限），管不了**形状** —— 同样 300 行，可以是老板一眼能决策的报告，
+  也可以是一堆数据堆在一起。行数达标不等于能用。
+
+  ⛔ 本契约只加"形状"约束，不放宽任何既有深度与取数下限，两者叠加生效。
+
+check_by: skills/amazon-salon-workflow/scripts/verify_s1_acceptance.py（C8）
+
+# ─────────────────────────────────────────────────────────
+# 决策判定枚举：报告顶部必须出现其一
+verdicts:
+  invest:  { label: "建议投入",     negative: false }
+  watch:   { label: "观望，暂不投入", negative: true }
+  reject:  { label: "不建议直接投入", negative: true }
+  no_data: { label: "数据不足，禁止决策", negative: true }
+
+# ─────────────────────────────────────────────────────────
+# 固定模块表。order 即正文出现顺序，⛔ 不许调换、不许缺。
+# required: always | if_negative（判定为 watch/reject/no_data 时必出）
+modules:
+
+  - id: M00
+    order: 0
+    title: 报告头
+    required: always
+    # ⛔ match 匹配的是**标题文本**，不是全文。校验器先按 Markdown 标题切段，
+    #    只拿标题去匹配模块 —— 早期版本在全文找子串，结果 M08 的「市场容量」
+    #    命中了 M03 口径注释里的「不是全市场容量」，误判顺序错乱。
+    match: '阶段.{0,4}S1|选品可行性'
+    must_contain:
+      - { label: "参考ASIN",   pattern: 'B0[A-Z0-9]{8}|参考\s*ASIN' }
+      - { label: "核心词",     pattern: '核心词|core\s*keyword' }
+      - { label: "采集批次日期", pattern: '采集批次|数据日期|采集日期' }
+      - { label: "运行模式",   pattern: 'full_delivery|salon_live|运行模式' }
+      - { label: "汇率快照",   pattern: '汇率|fx_rate_snapshot' }
+
+  - id: M01
+    order: 1
+    title: 关键判定卡
+    required: always
+    note: 老板第一屏。判定徽章 + 一句话结论，不用往下翻。
+    match: '关键判定|关键结论卡'
+    must_contain:
+      - { label: "判定徽章",   pattern: '建议投入|观望，暂不投入|不建议直接投入|数据不足，禁止决策' }
+      - { label: "一句话结论", pattern: '一句话结论|一句话判断' }
+
+  - id: M02
+    order: 2
+    title: 五问总决策表
+    required: always
+    note: 老板只问这五个问题，必须逐条给明确答案，⛔ 不许写"建议谨慎评估"这类空话。
+    match: '五问总决策|五问决策表|老板问题'
+    must_contain:
+      - { label: "要不要做",     pattern: '要不要做' }
+      - { label: "怎么做",       pattern: '怎么做|怎么竞争' }
+      - { label: "具体做什么",   pattern: '具体做什么' }
+      - { label: "什么时候开始", pattern: '什么时候开始' }
+      - { label: "理由是什么",   pattern: '理由是什么|理由' }
+
+  - id: M03
+    order: 3
+    title: 核心指标卡（每个数字必带口径）
+    required: always
+    note: >
+      ⛔ 每个 KPI 后面必须写清**这个数不包含什么**。
+      反例：只写"月销量 42.48 万件"。正例：加"仅合格套装+替换头；剔除普通刷 2 款；不是全市场容量"。
+    match: '核心指标|指标卡|关键指标'
+    must_contain:
+      - { label: "口径声明", pattern: '口径|不含|剔除|未扣|仅.{0,12}(计|算|含)|不是全市场' }
+
+  - id: M04
+    order: 4
+    title: 增长跑赢强制警示（双重基准）
+    required: always
+    note: >
+      本轮新增（来源：外部同行建议 2026-08-10）。
+      细分自己涨不算数 —— 必须同时证明**跑赢直接上级类目**和**跑赢 Amazon 站点大盘**。
+      实例：核心词搜索量 +120.2%，但上级类目销量同比仅 +7.6% ——
+      说明增长集中在某个表达和头部体系，不是水涨船高，新品不会自动受益。
+      ⛔ 任一基准数据缺失 → 判定不得为「建议投入」（见 gates.dual_growth）。
+    match: '增长跑赢|双重(增长)?基准|跑赢.{0,6}类目'
+    must_contain:
+      - { label: "对比上级类目",   pattern: '上级类目|父类目|上级节点' }
+      - { label: "对比站点大盘",   pattern: '大盘|站点整体|Amazon\s*(美国站|US)?整体' }
+      - { label: "可用时间窗",     pattern: '可用时间|对比区间|同比区间|\d{4}\s*年' }
+      - { label: "逐项跑赢结论",   pattern: '跑赢结论|无法比较|不能证明|数据缺失' }
+
+  - id: M05
+    order: 5
+    title: 明确不做 / 唯一观察方向 / 硬门槛
+    required: always
+    note: >
+      本轮新增。「不做什么」比「可以做」更难写也更值钱。
+      硬门槛必须可证伪：给阈值 + 当前实测值 + 达标与否。
+      实例：「货值+包材+头程 必须 ≤¥22.56；当前 1688 报价仅货值就约 ¥26，暂不达标」。
+    match: '明确不做|硬门槛'
+    must_contain:
+      - { label: "明确不做",     pattern: '明确不做|不做：|一律不做' }
+      - { label: "硬门槛阈值",   pattern: '硬门槛|门槛' }
+      - { label: "门槛当前实测值", pattern: '当前|实测|暂不达标|已达标' }
+
+  - id: M06
+    order: 6
+    title: 允许动作 / 禁止动作 / 当前最高授权预算
+    required: always
+    note: >
+      本轮新增。报告的落点是「现在准花多少钱、准做什么」，不是「建议关注」。
+      授权预算必须是具体数字（可以是 0）。
+    match: '允许动作|禁止动作|授权预算'
+    must_contain:
+      - { label: "允许动作",     pattern: '允许动作' }
+      - { label: "禁止动作",     pattern: '禁止动作' }
+      - { label: "最高授权预算", pattern: '授权预算|最高预算' }
+
+  - id: M07
+    order: 7
+    title: 结论翻转条件与下次复核
+    required: always
+    note: >
+      本轮新增。「不做」不等于「永远不做」。必须写清补齐什么证据、达到什么数值就重新评估，
+      以及最迟哪天做第一次继续/停止判断 —— 否则结论会变成无限期搁置。
+    match: '翻转条件|结论翻转|下次复核'
+    must_contain:
+      - { label: "翻转条件",   pattern: '翻转条件|重新评估|结论可改变' }
+      - { label: "复核日期",   pattern: '\d{4}-\d{2}-\d{2}|下次复核|最迟' }
+
+  - id: M08
+    order: 8
+    title: 市场容量与集中度
+    required: always
+    match: '市场容量|容量与集中|集中度'
+    must_contain:
+      - { label: "Top品牌/商品集中度", pattern: '集中|前三|Top\s*3|占比' }
+
+  - id: M09
+    order: 9
+    title: 成交价格带与价格分位
+    required: always
+    note: >
+      本轮新增分位要求。⛔ 只给中位数没有参考性 —— 中位数相同的两个类目，
+      价格结构可以完全不同。必须给 P25 / P50 / P75 / P90 四档，
+      并各配一句大白话解释，同时声明价格口径（可见售价 vs 结账价、是否含 coupon）。
+    match: '价格带|价格分位|成交价'
+    must_contain:
+      - { label: "P25", pattern: 'P25|较低25' }
+      - { label: "P50", pattern: 'P50|中位数' }
+      - { label: "P75", pattern: 'P75|较高75' }
+      - { label: "P90", pattern: 'P90|较高90' }
+      - { label: "价格口径声明", pattern: '价格口径|可见售价|结账价|coupon' }
+
+  - id: M10
+    order: 10
+    title: 竞品穿透（变体 / 上架日期分层 / 双时间窗）
+    required: always
+    note: 既有机制，来自 report_depth_and_demo_policy §3.3 第 3/4/5 项。
+    match: '竞品穿透|竞品明细|竞品分析'
+    must_contain:
+      - { label: "变体穿透",     pattern: '变体' }
+      - { label: "上架日期分层", pattern: '上架日期|新链接|近两年' }
+
+  - id: M11
+    order: 11
+    title: 季节性与最晚下单日
+    required: always
+    note: 既有机制且很强（§3.3 第 9 项）。月度趋势只是数据，下单日才是决策。
+    match: '季节性|最晚下单日|月度趋势'
+    must_contain:
+      - { label: "旺季峰值月",   pattern: '峰值月|旺季.{0,6}月|指数' }
+      - { label: "提前期与来源", pattern: '提前期' }
+      - { label: "最晚下单日区间", pattern: '最晚下单日|下单日区间' }
+      - { label: "来得及/来不及判定", pattern: '来得及|来不及|已错过|需换快船' }
+
+  - id: M12
+    order: 12
+    title: 财务模型与允许成本情景
+    required: always
+    note: ⛔ 只写「允许成本情景模型」，不得写「利润测算/预测」（既有 C4 禁写项）。
+    match: '财务|允许成本|成本情景|盈亏'
+    must_contain:
+      - { label: "汇率快照绑定", pattern: 'effective_purchase_rate|fx_rate_snapshot|快照' }
+      - { label: "允许到岸成本", pattern: '允许到岸成本|允许成本|可承受上限' }
+
+  - id: M13
+    order: 13
+    title: 供应链与成本核实
+    required: always
+    match: '供应链|供应商|1688'
+
+  - id: M14
+    order: 14
+    title: IP 与合规
+    required: always
+    match: 'IP|合规|专利|商标'
+
+  - id: M15
+    order: 15
+    title: 横向与纵向替代市场
+    required: if_negative
+    note: >
+      本轮新增。判定为观望/不做时必出 —— 否则报告只告诉老板"这个不行"，
+      没告诉他"那看什么"。
+      ⛔ 但必须标明「只做候选，不作投资推荐」「待独立完整调研」：
+      替代市场只跑了名称检索和类目概览，没做资格清洗、三年增长、真实退货、
+      成本与合规，拿它直接换市场是另一个坑。
+      ⛔ 工具节点映射错误的候选（如查电压转换器映射到玩具类目）必须显式排除，
+      不得用错误节点的容量制造机会。
+    match: '替代市场|横向.{0,4}纵向|纵向替代'
+    must_contain:
+      - { label: "只做候选声明", pattern: '只做候选|不作投资推荐|待独立完整调研' }
+      - { label: "纵向替代",     pattern: '纵向' }
+      - { label: "横向替代",     pattern: '横向' }
+      - { label: "为什么现在不能推荐", pattern: '不能推荐|待独立|风险线索|筛查结论' }
+
+  - id: M16
+    order: 16
+    title: 数据解释窗口（五栏）
+    required: always
+    note: 既有机制（policy §7）。
+    match: '数据解释窗口'
+    must_contain:
+      - { label: "已获取事实",   pattern: '已获取事实' }
+      - { label: "自动提取/推导", pattern: '自动提取|推导' }
+      - { label: "模拟参数",     pattern: '模拟参数' }
+      - { label: "缺失及影响",   pattern: '缺失及影响|缺失影响' }
+      - { label: "继续与修订",   pattern: '继续与修订' }
+
+  - id: M17
+    order: 17
+    title: 证据与口径索引
+    required: always
+    note: >
+      本轮新增。每个关键结论要能回溯到证据编号，格式 `E-<域>-<序号>`，
+      如 E-CAT-001（类目）、E-HIST-001（历史）、E-REVIEW-001（评论）、
+      E-SEARCH-001（搜索）、E-SUP-001（供应商）。
+    match: '证据与口径|证据索引|证据清单'
+    must_contain:
+      - { label: "证据编号", pattern: 'E-[A-Z]{3,8}-\d{3}' }
+
+  - id: M18
+    order: 18
+    title: acceptance_checks
+    required: always
+    match: 'acceptance_checks|验收自检|验收清单'
+
+# ─────────────────────────────────────────────────────────
+gates:
+
+  dual_growth:
+    desc: >
+      M04 里只要「上级类目」或「站点大盘」任一项被标为数据缺失/无法比较，
+      顶部判定就不得是「建议投入」。
+      理由：没有双重基准，无法区分「这个细分在涨」和「整个盘子在涨，它只是被带着走」。
+    on_violation: FAIL
+
+  module_order:
+    desc: 模块必须按 order 升序出现；顺序错乱视为不合格（老板视图必须在最前）。
+    on_violation: FAIL
+
+  negative_needs_alternatives:
+    desc: 判定为负面（观望/不做/数据不足）时，M15 替代市场必出。
+    on_violation: FAIL

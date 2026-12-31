@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用说明书 · 星空的亚马逊 Agent 系统｜8·22 线上场 第一部分 Codex</title>
+<style>
+:root{
+  --bg:#fff; --fg:#1a1d21; --dim:#6b7480; --line:#e3e8ee; --soft:#f6f8fa;
+  --s1:#0f7a6f; --s2:#2563a8; --s3:#8b5a2b; --s4:#a13d63; --warn:#c2410c;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16181d;--fg:#e8eaed;--dim:#9aa3ad;--line:#2c3038;--soft:#1d2026;
+        --s1:#4db6aa;--s2:#6aa4e0;--s3:#c9955e;--s4:#dd7fa0;--warn:#f08c50}
+}
+:root[data-theme=dark]{--bg:#16181d;--fg:#e8eaed;--dim:#9aa3ad;--line:#2c3038;--soft:#1d2026;
+  --s1:#4db6aa;--s2:#6aa4e0;--s3:#c9955e;--s4:#dd7fa0;--warn:#f08c50}
+:root[data-theme=light]{--bg:#fff;--fg:#1a1d21;--dim:#6b7480;--line:#e3e8ee;--soft:#f6f8fa;
+  --s1:#0f7a6f;--s2:#2563a8;--s3:#8b5a2b;--s4:#a13d63;--warn:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:38px 24px 70px}
+h1{font-size:27px;margin:0 0 6px;letter-spacing:-.4px}
+.sub{color:var(--dim);font-size:14.5px;margin:0 0 26px}
+.lead{background:var(--soft);border-left:4px solid var(--s1);padding:15px 19px;
+  border-radius:0 8px 8px 0;margin:0 0 30px;font-size:14.5px;line-height:1.85}
+.lead b{color:var(--s1)}
+h2{font-size:19px;margin:38px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h2 .tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;
+  padding:2px 9px;border-radius:4px;margin-right:9px;vertical-align:2px}
+.t1 .tag{background:var(--s1)} .t2 .tag{background:var(--s2)}
+.t3 .tag{background:var(--s3)} .t4 .tag{background:var(--s4)}
+.dek{color:var(--dim);font-size:13.5px;margin:0 0 14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px;margin:0 0 6px}
+table.wide{min-width:900px}
+th{background:var(--soft);text-align:left;padding:9px 11px;font-weight:700;
+  border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+code{background:var(--soft);padding:1.5px 6px;border-radius:3px;
+  font:12.5px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:nowrap}
+.you{color:var(--warn);font-weight:700}
+.opt{color:var(--dim)}
+.note{background:var(--soft);padding:13px 17px;border-radius:8px;
+  font-size:13.5px;margin:14px 0 0;line-height:1.8}
+.note b{color:var(--warn)}
+.foot{margin-top:44px;padding-top:22px;border-top:2px solid var(--line);font-size:13.5px}
+.foot h3{font-size:15.5px;margin:0 0 9px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 15px;font-size:13.5px;margin:9px 0 0}
+.kv dt{color:var(--dim);white-space:nowrap}
+.kv dd{margin:0}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;
+  padding:14px 19px;margin:0 0 30px;font-size:13.5px}
+.toc b{display:block;margin:0 0 9px;font-size:14px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+.toc li{margin:0 0 5px;break-inside:avoid}
+.toc a{color:var(--s2);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media print{
+  body{font-size:11.5pt} .wrap{max-width:none;padding:0}
+  h2{page-break-after:avoid} table{page-break-inside:auto}
+  table,table.wide{min-width:0}
+  tr{page-break-inside:avoid} .lead,.note,.toc{background:#f2f2f2}
+}
+@media(max-width:640px){.wrap{padding:24px 14px 50px}h1{font-size:22px}.toc ol{columns:1}}
+</style>
+
+<div class="wrap">
+
+<h1>使用说明书 · 星空的亚马逊 Agent 系统</h1>
+<p class="sub">8 月 22 日线上场 · 第一部分配套 ｜ 这套东西到底怎么用</p>
+
+<div class="lead">
+这不是一堆零散提示词，而是一套<b>把亚马逊任务分阶段拆开、再自动衔接起来</b>的工作流系统。
+课上你看到的每一份结果，都不是我手工堆出来的一批案例，而是这套系统按固定顺序跑出来的。
+所以真正要学会的，<b>不是抄我的案例结论</b>，而是知道每一段该往里放什么、该在哪儿停下来自己拍板。
+下文凡是<span class="you">橙色</span>的地方，都是系统替不了你、必须你自己动手或点头的。
+</div>
+
+<div class="note" style="border-left:4px solid var(--warn);border-radius:0 8px 8px 0;margin:0 0 30px">
+<b>这一份只管上半场。</b>8·22 是两段：上半场 Codex（按<b>阶段</b>调用技能），下半场 DPH（按<b>角色</b>调用同一批技能）。
+<b>两边的技能是同一批</b>，所以这份文档里讲的"每段放什么进去、在哪儿停下来"，
+到了下半场换成"找谁干"之后<b>依然全部成立</b>——不用重学，只是换了个调用方式。
+下半场的说明书是单独一份。
+</div>
+
+<div class="toc"><b>这份文档讲什么</b>
+<ol>
+<li><a href="#s-live">今天怎么跟这场课</a></li>
+<li><a href="#s-start">开始之前：先选案例，再翻口令台</a></li>
+<li><a href="#s-input">第一部分：你能往里放什么</a></li>
+<li><a href="#s-flow">第二部分：它按什么顺序干活（S1–S4）</a></li>
+<li><a href="#s-output">第三部分：跑完能拿到什么</a></li>
+<li><a href="#s-trap">第四部分：装错的地方，它不会报错</a></li>
+<li><a href="#s-begin">第五部分：从今天起怎么开始</a></li>
+</ol>
+</div>
+
+<h2 id="s-live" style="border-bottom-color:var(--warn)"><span class="tag" style="background:var(--warn)">今天</span>怎么跟这场课</h2>
+<p class="dek">先把规矩说在前面，省得中途卡住不知道该找谁。</p>
+<div class="scroll">
+<table>
+<tr><th style="width:22%">这件事</th><th>今天怎么办</th></tr>
+<tr><td><b>上半场要动手吗</b></td><td><b>不用。</b>这 60 分钟我讲逻辑、放提前跑好的完整产物，<b>不带着现场跑</b>——三小时塞两套东西，现场跟跑一定跟不完，跟不完比不跟更糟</td></tr>
+<tr><td><b>口令和工具包呢</b></td><td><b>周五上午就打包发群里了</b>，不是当天发。开讲之前你手上已经有全套东西——所以你可以专心听，不用一边记一边抄</td></tr>
+<tr><td><b>那我什么时候跑</b></td><td>回去跑，<b>用你自己的品</b>。口令一条不落全在包里，跑出来的东西跟我演示的是一样的</td></tr>
+<tr><td class="you"><b>卡住了怎么办</b></td><td class="you">今天只有我一个人，<b>没有助教</b>。卡住先打字记下来，每段讲完我会停下来集中看聊天区，最后留了时间连麦答疑</td></tr>
+<tr><td><b>全场哪里要动手</b></td><td><b>只有下半场装 DPH 那一步。</b>那个必须周六之前就装好——见 B 包的准备清单</td></tr>
+</table>
+</div>
+<div class="note"><b>上半场不跟跑，是想清楚之后的决定，不是偷懒。</b>之前那场留了跟跑时间，结果一半人卡在环境上，另一半人跟着敲字没听见我在讲什么。<b>这次把跟跑整段挪到会后</b>——你带着完整的包和回放回去跑，比现场手忙脚乱敲两行强得多。<br><br><b>今天真正要带走的不是产物，是"每一段该放什么进去、该在哪儿停下来自己拍板"。</b>产物会过期，这个不会。</div>
+
+<h2 id="s-start" style="border-bottom-color:var(--s2)"><span class="tag" style="background:var(--s2)">开始之前</span>先选案例，再翻口令台</h2>
+<p class="dek">最常见的用错方式，是打开就问问题。这套系统的第一个动作不是提问，是选入口。</p>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">① 为什么不是"想到一句问一句"</h3>
+<div class="scroll">
+<table>
+<tr><th style="width:24%">同一件事</th><th>想到一句问一句</th><th>拆成阶段之后</th></tr>
+<tr><td>上下文</td><td>聊到后面，前面交代过的条件已经丢了，得反复重贴</td><td>条件写在资料和目录里，不写在聊天记录里</td></tr>
+<tr><td>阶段交接</td><td>选品的结论，到写文案时还得你口头复述一遍</td><td>上一段的产出就是下一段的输入，直接读文件</td></tr>
+<tr><td>能不能复现</td><td>换个人、换个品，同样的话问不出同样的结果</td><td>口令和目录固定，换品只换资料</td></tr>
+</table>
+</div>
+<div class="note"><b>关键不在提示词写得漂亮。</b>在于阶段之间靠<b>固定的口令和固定的目录结构</b>接起来——系统才知道去哪儿找上一段留下的东西。你把提示词背得再熟，目录乱了照样接不上。</div>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">② 三个案例：不是每个人都从同一个入口进</h3>
+<p class="dek">同一件东西有三个叫法：文档里叫<b>案例</b>，口令台里也叫<b>案例</b>，我在课上会顺口叫「第几段」——<b>指的都是同一个</b>。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:19%">案例</th><th>适合谁</th><th style="width:24%">入口（口令台里的哪一份）</th><th style="width:22%">回去先跑哪个</th></tr>
+<tr><td><b>案例A · 新手全链</b><br><span class="opt" style="font-size:12.5px">课上叫"第一段"</span></td><td>刚上手，什么都没有——没货源、没供应商、没资料，想先看清一遍从选品到广告怎么走完</td><td><code>口令_案例A_新手全链.md</code></td><td>课上看顺序。<b>回去别先跑这个</b>——全链一次跑太长，你分不清哪一段出的问题</td></tr>
+<tr><td><b>案例B · 单点切入</b><br><span class="opt" style="font-size:12.5px">课上叫"第二段"</span></td><td>已经在卖，只想解决某一个具体环节：只选品 / 只改文案 / 只改图 / 只调广告</td><td><code>口令_案例B_单点切入.md</code></td><td class="you"><b>回去先跑这个。</b>四块独立小任务，挑 1–2 块，<b>用你自己的品</b>替换案例——单次消耗小、见效快</td></tr>
+<tr><td><b>案例C · 企业资料</b><br><span class="opt" style="font-size:12.5px">课上叫"第三段"</span></td><td>手上已经有厂家资料、企业素材、历史打法</td><td><code>口令_案例C_企业资料.md</code></td><td>课上重点看这个——<b>今天的主线</b>，看资料是怎么被吃进去、怎么变成优势的</td></tr>
+</table>
+</div>
+<div class="note"><b>先选案例，再翻口令台里对应的那一份。</b>三份互不依赖——不是先跑 A 才能跑 B。<b>不知道选哪份就先看案例B</b>：它是四块独立的小任务，单次消耗小、见效快，跑通任意一块，你就知道这套东西是怎么回事了。</div>
+<div class="note" style="border-left:4px solid var(--warn);border-radius:0 8px 8px 0"><b>⛔ 一个窗口只粘一段，粘哪段跑哪段。</b>每份口令文件里装的是<b>全阶段</b>的口令。一次把整份文件丢给它，它会<b>抢跑</b>——把后面几段的活提前干了，而且干在还没准备好的输入上。<b>要哪段，只复制那一段。</b></div>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">③ 进任何一个案例，都是这四步</h3>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:46px">步</th><th style="width:34%">做什么</th><th>说明</th></tr>
+<tr><td>1</td><td>判断自己该进哪一份</td><td>拿不准就按"手上有没有现成的企业资料"来分；再拿不准就先看案例B</td></tr>
+<tr><td>2</td><td>打开口令台里对应的那份口令文件</td><td>它是入口，不是说明文档，别只扫一眼——顶部有替换表、有目录说明、有每一步的验收标准</td></tr>
+<tr><td>3</td><td class="you">开跑前先做替换：把 <code>{根目录}</code> 换成你自己电脑上的路径<span style="font-weight:400;font-size:12.5px">（Ctrl+H 全文替换，示例 <code>D:\ck</code>）</span></td><td>换完，文件里所有路径自动全对。不换，就是后面一连串"找不到文件"的源头</td></tr>
+<tr><td>4</td><td>按口令逐段往下跑，<b>一个窗口一段</b></td><td>不要跳段——后一段要读前一段留下的产出</td></tr>
+</table>
+</div>
+<div class="note" style="border-left:4px solid var(--warn);border-radius:0 8px 8px 0"><b>⛔ 第 3 步只能填本地盘，别用网络盘 / NAS 映射盘。</b><code>Z:\</code>、<code>\\服务器名\共享名</code> 这类映射盘，<b>Codex 沙箱访问不了</b>——写文件会报 <b>267（ERROR_DIRECTORY）</b>，重试无效，而且报错信息看不出是盘的问题。<b>必须放本地盘，路径越短越好</b>（<code>D:\ck</code> 这种就很好）。公司电脑挂着共享盘的，这一条尤其注意。</div>
+<div class="note"><b>全链还是单点，靠一个字区分。</b>说「启动实战<b>全</b>链」= 从选品一路跑到广告 Bulk；说「我<b>只</b>想改文案」「我要<b>重新</b>选个品」= 就做这一件事，跑完停住，它<b>不会</b>自作主张扩成全链。<b>裸句「我要选品」它会反问你一句</b>——带上"全"或"只"，就不用来回确认。</div>
+<div class="note"><b>这四步不是只做一次。</b>每开一个新品、新类目，都要从第 1 步重走一遍——尤其是第 3 步：上一个项目换过路径了，不代表新项目的目录也对。<b>换品时漏掉换路径，是最常见的一次性失误</b>，因为你会以为"这个我上次已经弄过了"。</div>
+
+<h2 id="s-input" style="border-bottom-color:var(--warn)"><span class="tag" style="background:var(--warn)">第一部分</span>你能往里放什么</h2>
+<p class="dek">系统不是凭空推理的。你放进去多少可信的东西，它才能还给你多少可信的判断。</p>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">① 五类资料，分别在哪一段生效</h3>
+<div class="scroll">
+<table>
+<tr><th style="width:19%">资料层</th><th>建议放什么</th><th style="width:16%">主要在哪些阶段生效</th><th>它解决什么问题</th></tr>
+<tr><td><b>共享规则层</b></td><td>你自己的判断口径、禁区、内部术语、以往踩过的坑</td><td>四段都读</td><td>让系统按你的标准走，而不是按通用模板走</td></tr>
+<tr><td><b>类目层</b></td><td>类目常识、尺寸重量段、季节性、常见退货原因</td><td>S1 / S2</td><td>避免它拿一个错误的类目前提往下推</td></tr>
+<tr><td><b>厂家资料层</b></td><td>报价单、规格书、认证、起订量、交期</td><td>S1</td><td>让利润复算基于真实成本，而不是估的</td></tr>
+<tr><td><b>视觉参考层</b></td><td>你认可的竞品图、自己历史素材、品牌规范</td><td>S3</td><td>把"我想要这种感觉"变成系统能读的参照</td></tr>
+<tr><td><b>广告打法层</b></td><td>历史报表、你惯用的架构、可接受的 ACOS 区间</td><td>S4</td><td>让广告结构长在你的打法上，不是从零猜</td></tr>
+</table>
+</div>
+<div class="note"><b>先分级，再接入。</b>不是把手上所有文件一股脑丢进去就叫"喂资料"。厂家给的东西，不等于能用的东西——报价单里哪一栏是含税的、规格书上的重量是净重还是带包装，这些你不先标清楚，系统只会把错误的数字算得很认真。<b>资料放一次，后面四段反复受益</b>，所以值得在第一次就放对。</div>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">② 目录怎么摆——这是系统的一部分，不是你的个人习惯</h3>
+<div class="scroll">
+<table>
+<tr><th style="width:22%">目录</th><th>放什么</th><th style="width:15%">适用范围</th><th>使用原则</th></tr>
+<tr><td><code>00_共享规则/</code></td><td>跨类目通用的判断标准、禁区、术语表</td><td>全局</td><td>只放"换个品也成立"的东西</td></tr>
+<tr><td><code>{类目}/供应链/</code></td><td>报价、规格、认证、工厂沟通记录</td><td>该类目</td><td>原件和你整理过的结论分开放</td></tr>
+<tr><td><code>{类目}/关键词/</code></td><td>各来源导出的原始词表、清洗后的词池</td><td>该类目</td><td>原始表别覆盖，清洗结果另存</td></tr>
+<tr><td><code>{类目}/Listing/</code></td><td>九段文案、历史版本、竞品文案样本</td><td>该类目</td><td>版本留痕，方便回退和对比</td></tr>
+<tr><td><code>{类目}/产品案例/</code></td><td>具体某个品的完整资料</td><td>单品</td><td>一品一目录，别混着放</td></tr>
+<tr><td><code>{类目}/合规/</code></td><td>专利排查、认证要求、平台规则截图</td><td>该类目</td><td>有时效的东西记上日期</td></tr>
+<tr><td><code>{类目}/视觉参考/</code></td><td>垫图、竞品图、品牌规范、历史素材</td><td>该类目</td><td>编号命名，方便在提示词里点名</td></tr>
+<tr><td><code>{类目}/广告/</code></td><td>报表、Bulk 文件、架构方案</td><td>该类目</td><td>报表按日期归档，别只留最新一份</td></tr>
+</table>
+</div>
+<div class="note"><b>目录结构本身就是系统的一部分。</b>阶段之间不靠你复述来交接，靠的是"上一段把东西留在了约定的位置，下一段照着去取"。所以目录名改了、层级挪了、文件散在桌面上——不会报错，只会让后面那段找不到东西，然后<b>自己编一个看起来合理的答案</b>接着往下跑。这是最难发现的一类问题。</div>
+
+<h2 id="s-flow" style="border-bottom-color:var(--s1)"><span class="tag" style="background:var(--s1)">第二部分</span>它按什么顺序干活</h2>
+<p class="dek">四段：选品 → 词库文案 → 视觉视频 → 广告流量。每段都是"系统跑一大段、你在两三个地方拍板"。</p>
+<div class="note"><b>四段，但不止四个窗口。</b>一段一个新窗口是底线，实际会更多——<b>凡是出 HTML 报告，一律另开一个干净窗口</b>。跑全链下来是六个窗口，不是四个。别嫌麻烦：这不是"记性不好的补丁"，是给上下文腾地方。<b>连贯性不在对话里，在 run 目录里</b>——换窗口只是换个人接着跑，活儿和资料都没动。</div>
+<div class="note"><b>下面表里的 <code>总控入口</code>，是这套流程的调度技能</b>（工具包里的 <code>amazon-salon-workflow</code>）。你不用记它的名字，口令里已经带了——列在这儿只是让你看清楚每一步是谁在干活。</div>
+
+<h2 class="t1" style="margin-top:30px"><span class="tag">S1</span>选品与供应链</h2>
+<p class="dek">从"我想做这个类目"跑到"我决定做这个款"，中间的活它替你干，最后那一下你自己按。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:46px">步</th><th style="width:19%">要做什么</th><th style="width:20%">对应 Skill</th><th>你要关注什么</th><th style="width:19%">跑完留下什么</th></tr>
+<tr><td>1</td><td>需求描述 + 资料接入</td><td><code>总控入口</code></td><td>你的预算、目标价格带、能不能接受认证成本，一开始就说清</td><td>项目基础信息</td></tr>
+<tr><td>2</td><td>市场穿透</td><td><code>amazon-market-research</code></td><td>它给的容量和竞争判断，跟你自己的类目手感是否冲突</td><td>市场分析结论</td></tr>
+<tr><td>3</td><td>供应商短名单 + 详情核验</td><td><code>alibaba-supplier-evaluation</code><br><code>1688-product-detail-scraper</code></td><td>短名单是筛出来的，不是排名前几名直接抄</td><td>候选供应商清单</td></tr>
+<tr><td>4</td><td class="you">工厂补充信息回填 + 利润复算<span style="font-weight:400;font-size:12.5px">（清单它列，数据你去问工厂）</span></td><td><code>总控入口</code><br><code>amazon-market-research</code></td><td class="you">报价含不含税、起订量、交期、模具费——这些只有工厂能给，系统等你回填</td><td>带真实成本的利润模型</td></tr>
+<tr><td>5</td><td>IP / 合规排查</td><td><code>amazon-ip-risk-assessment</code></td><td>外观专利和商标是两回事，别只查了一样就放心</td><td>风险排查记录</td></tr>
+<tr><td>6</td><td class="you">最终选款决策<span style="font-weight:400;font-size:12.5px">（这一步没有自动答案）</span></td><td><code>总控入口</code></td><td class="you">系统给的是排序和依据，选哪个、押多少货，是你的判断</td><td>选款结论，供 S2 使用</td></tr>
+</table>
+</div>
+<div class="note" style="border-left:4px solid var(--warn);border-radius:0 8px 8px 0"><b>⏱ 从零选品那一步是全流程最重的一步，别在现场点。</b>它要<b>全域扫一遍品类</b>再往下收敛——实测<b>单步跑了 1 小时</b>，中途上下文自动压缩两次。而且条件定得越严，搜索空间反而越大、跑得越久。<b>这不是 bug，是这一步的性质。</b>今天课上放的就是提前跑好的产物。回去自己安排时间跑——<b>别下班前十分钟启动然后干等。</b></div>
+<div class="note"><b>这一段最容易出问题的不是第 2 步，是第 4 步。</b>前面几步系统跑得又快又像样，很容易让人直接把它算的利润当结论——但那个数字建立在"估的成本"上。<b>你不去问工厂，它就一直用估值往下算，而且算得非常自信。</b>把真实报价填回去，利润模型往往会变一次脸。</div>
+
+<h2 class="t2" style="margin-top:30px"><span class="tag">S2</span>关键词与文案</h2>
+<p class="dek">这一段决定后面 S3 讲什么、S4 打什么词。词池歪了，视觉和广告一起歪。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:46px">步</th><th style="width:19%">要做什么</th><th style="width:20%">对应 Skill</th><th>你要关注什么</th><th style="width:19%">跑完留下什么</th></tr>
+<tr><td>1</td><td>建竞品 ASIN 池</td><td><code>总控入口</code></td><td>挑的是"真正在抢同一批流量的"，不是销量最高的</td><td>竞品 ASIN 清单</td></tr>
+<tr><td>2</td><td class="you">按来源导出词表并放进目录<span style="font-weight:400;font-size:12.5px">（工具账号在你手上，系统开不了）</span></td><td><code>总控入口</code></td><td class="you">SIF / 卖家精灵 / 西柚，用哪个都行，但要标清来源和导出日期</td><td>原始词表文件</td></tr>
+<tr><td>3</td><td>清洗与分池</td><td><code>amazon-sif-keyword-research</code><br><code>amazon-sellersprite-keyword-research</code><br><code>amazon-xiyou-keyword-research</code></td><td>不同来源口径不同，别把两份表直接合并求和</td><td>核心词 / 长尾 / 否定词池</td></tr>
+<tr><td>4</td><td>写九段文案</td><td><code>amazon-listing-copywriter</code></td><td>词是不是自然嵌进句子里，而不是硬塞在结尾</td><td>标题 / 五点 / 描述等九段</td></tr>
+<tr><td>5</td><td>交接给 S3 与 S4</td><td><code>总控入口</code></td><td>确认卖点顺序已经定下来——S3 要照这个顺序排图</td><td>词池 + 文案，供后两段读取</td></tr>
+</table>
+</div>
+<div class="note"><b>词表用哪个工具不重要，标清来源才重要。</b>不同工具的搜索量口径不一样，混在一张表里求和，会算出一个哪儿都不存在的数。<b>另外——第 2 步是系统替不了你的：</b>那些工具的账号在你手上，它没法自己去下载。这一步卡住，后面三步全部空转。</div>
+
+<h2 class="t3" style="margin-top:30px"><span class="tag">S3</span>视觉与视频</h2>
+<p class="dek">这一段不是"让它画得好看"，是先把信息顺序排对，再决定每张图长什么样。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:46px">步</th><th style="width:19%">要做什么</th><th style="width:20%">对应 Skill</th><th>你要关注什么</th><th style="width:19%">跑完留下什么</th></tr>
+<tr><td>1</td><td>归档参考图 + 学习竞品图片结构</td><td><code>总控入口</code></td><td>学的是"人家第几张讲什么"，不是把人家的图抄过来</td><td>参考素材与结构拆解</td></tr>
+<tr><td>2</td><td>垫图分级编号</td><td><code>amazon-listing-image-designer</code></td><td>编号是给后面对号入座用的，别中途改名</td><td>带编号的垫图库</td></tr>
+<tr><td>3</td><td>排信息顺序 + 生成出图提示词</td><td><code>amazon-listing-image-designer</code><br><code>amazon-premium-aplus-designer</code><br><code>amazon-standard-aplus-designer</code></td><td>顺序要跟 S2 定下来的卖点顺序对齐</td><td>分镜表 + 提示词</td></tr>
+<tr><td>4</td><td class="you">出图前检查，然后逐张生成 / 改图<span style="font-weight:400;font-size:12.5px">（批量出图之前，你先看一眼）</span></td><td><code>imagegen</code><span class="opt"> ＊</span><br><code>cowart-image-edit</code><span class="opt"> ＊</span></td><td class="you">尺寸、留白、文字位置、有没有把商标画进去——检查一次，比返工二十张便宜</td><td>成图与修改记录</td></tr>
+<tr><td>5</td><td>视频分镜与生产包</td><td><code>amazon-product-video-director</code></td><td>视频用的是同一套卖点，不要临时另起一套说法</td><td>分镜脚本 + 素材清单</td></tr>
+</table>
+</div>
+<div class="note"><b>第 3 步比第 4 步重要。</b>很多人上来就想让它出图，跳过排顺序——结果图是好看的，但七张图讲了七件互不相关的事。<b>图片是有阅读顺序的：</b>第一张负责让人停下，第二张负责回答"它到底是什么"，往后才轮到细节和场景。顺序排错，后面出多少张都补不回来。</div>
+<div class="note"><span class="opt">＊</span> <b><code>imagegen</code> 和 <code>cowart-image-edit</code> 不在工具包那 29 个 Skill 里</b>——它们是 Codex 自带的出图 / 改图能力，由上面那些 Skill 调用。<b>你在技能列表里找不到它们是正常的，不用去装。</b></div>
+
+<h2 class="t4" style="margin-top:30px"><span class="tag">S4</span>广告与流量</h2>
+<p class="dek">前三段的产出到这里汇合。词池、卖点、成本结构，都会变成广告结构里的具体一行。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:46px">步</th><th style="width:19%">要做什么</th><th style="width:20%">对应 Skill</th><th>你要关注什么</th><th style="width:19%">跑完留下什么</th></tr>
+<tr><td>1</td><td class="you">确认预算 / 目标 ACOS / 打法姿态<span style="font-weight:400;font-size:12.5px">（进攻抢位，还是控成本）</span></td><td><code>总控入口</code><br><code>amazon-ad-campaign-builder</code></td><td class="you">这是策略输入，不是可以让它替你猜的参数；有企业自己的打法，这一步一并交代</td><td>广告目标与约束</td></tr>
+<tr><td>2</td><td>分型与架构搭建</td><td><code>amazon-ad-campaign-builder</code></td><td>广告组是按词的角色分的，不是按数量平均切的</td><td>Campaign / AdGroup 架构</td></tr>
+<tr><td>3</td><td class="you">审架构 + 确认真实子 SKU，再出首版 Bulk</td><td><code>amazon-bulk-upload-troubleshooter</code></td><td class="you">SKU 必须是你后台里真实存在的那一个——这里错了，表上传上去就报错</td><td>可上传的 Bulk 表</td></tr>
+<tr><td>4</td><td>报表诊断回环</td><td><code>amazon-ad-report-analyzer</code><br><code>amazon-ad-campaign-builder</code><br><code>amazon-bulk-upload-troubleshooter</code></td><td>看的是词的表现变化，不是只看总 ACOS 一个数</td><td>调整建议 + 新一版 Bulk</td></tr>
+</table>
+</div>
+<div class="note"><b>Bulk 表报错，九成不是广告问题，是 SKU 问题。</b>系统能把架构搭得很完整，但它不知道你后台里那个子 SKU 到底叫什么——你不给真实值，它就用占位符往下填，表看起来完全正常，一上传就红一片。<b>第 3 步花两分钟核对，比事后逐行排查省得多。</b></div>
+
+<div class="note" style="border-left:4px solid var(--s4);border-radius:0 8px 8px 0"><b>各段各自开窗口，但不是四个孤岛。</b>S2 写文案要读 S1 的选款结论，S3 排图要读 S2 的卖点顺序，S4 分组要读 S2 的词池、也要读 S1 的成本结构。<b>所以中间任何一段"跳过没做"，后面那段不会停下来等你——它会拿着不完整的输入继续跑。</b></div>
+<div class="note"><b>换了窗口，它靠什么知道上一段干了啥？</b>靠<b>接力口令</b>：每段收尾会在 run 目录根上留一份 <code>_NEXT_S1到S2.md</code> 这样的文件，写清楚这一段的结论、产物路径、还有哪些没闭环、下一段第一个动作是什么。<b>下一段窗口开头，你就把它读进去。</b><br><b>两条硬规矩：</b>① <b>一段一份，⛔ 不许同名覆盖</b>——覆盖了就再也查不到"S2 交给 S3 的到底是什么"；② <b>下一段只读自己那一份</b>，别把上上段的也翻出来，会串味。</div>
+
+<h2 id="s-output" style="border-bottom-color:var(--s3)"><span class="tag" style="background:var(--s3)">第三部分</span>跑完能拿到什么</h2>
+<p class="dek">每一段都会留下东西。有些是给你看的，有些是给下一段读的——这两类的要求不一样。</p>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">① 东西落在哪儿：run 目录</h3>
+<p class="dek">跑起来之后，所有产物都落进<b>同一个 run 目录</b>。这个目录是你回头找东西、也是下一段去取东西的唯一地方。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:20%">你跑的是</th><th style="width:44%">产物落在</th><th>说明</th></tr>
+<tr><td>全链<span class="opt">（案例A / C）</span></td><td><code>{根目录}\&lt;案例目录&gt;\product_runs\{日期}_{产品名}\</code></td><td>四段共用<b>同一个</b> run 目录，不是一段一个</td></tr>
+<tr><td>单点<span class="opt">（案例B）</span></td><td><code>{根目录}\02-案例B_单点切入\&lt;哪一块&gt;\salon_runs\</code></td><td>四块各自独立，互不干扰</td></tr>
+<tr><td colspan="3" style="background:var(--soft)"><b>run 目录里面：</b><code>生成报告\</code> 各阶段报告与 YAML ｜ <code>HTML\</code> 渲好的报告 ｜ <code>bulk\</code> 广告表 ｜ <code>产品垫图\</code>、<code>visuals\</code> 出图素材与成图 ｜ <b>run 根目录</b>躺着 <code>_NEXT_*.md</code> 接力口令和 <code>workflow_state.yaml</code> 进度</td></tr>
+</table>
+</div>
+<div class="note"><b>run 目录名一旦定了，⛔ 中途不许改。</b>它会被写进接力口令跟着走全程——起跑那一下就要写对。<b>改了名，前面所有落盘的相对路径全断，而且不会报错</b>，只会让下一段读到空的。<br>还有一条：<b>从零选品的时候，run 目录名别用产品名</b>——开跑那一刻你还不知道会选出什么品，产品是第 4 步才拍板的。用「日期_站点_人设」这种跟结果无关的名字。</div>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">② 每段留下什么，谁会接着读</h3>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:52px">阶段</th><th style="width:24%">这一段主要解决什么</th><th>常见产物</th><th style="width:22%">后面谁会继续读</th></tr>
+<tr><td><b>S1</b></td><td>做不做、做哪个款、成本撑不撑得住</td><td>市场分析、供应商短名单、带真实报价的利润模型、风险排查记录</td><td>S2 读选款结论<br>S4 读成本结构</td></tr>
+<tr><td><b>S2</b></td><td>用什么词打、卖点怎么排、文案怎么写</td><td>竞品 ASIN 池、分池后的词表、九段文案</td><td>S3 读卖点顺序<br>S4 读词池与否定词</td></tr>
+<tr><td><b>S3</b></td><td>图和视频按什么顺序讲这件事</td><td>垫图库、图片分镜、出图提示词、成图、视频生产包</td><td>上架时直接用<br>S4 做素材匹配</td></tr>
+<tr><td><b>S4</b></td><td>预算怎么分、结构怎么搭、跑完怎么调</td><td>广告架构、可上传的 Bulk 表、报表诊断与调整建议</td><td>下一轮回环自己读</td></tr>
+</table>
+</div>
+<div class="note"><b>产物分两类，别混着用。</b>给机器传递的（词表、Bulk 表、结构化文件）要稳定：路径别动、字段别改名、编号别重排——下一段是按约定去找的，找不到就自己编。给人读的（分析报告、诊断结论）是用来复核和决策的：<b>它是让你判断"这个结论我认不认"，不是让你照单执行。</b></div>
+<div class="note" style="border-left:4px solid var(--warn);border-radius:0 8px 8px 0"><b>看报告时，把三样东西分开：哪些是事实，哪些是判断，哪些是缺口。</b>事实是有来源的（工厂报价、导出的词表、后台报表）；判断是它推出来的（值不值得做、该打哪些词）；缺口是它自己也没拿到的（没问到的报价、没导出的词表、没确认的 SKU）。<b>最危险的不是判断错，是缺口被当成了事实——</b>它不会主动标红，你得自己看。</div>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">③ 三个案例跑完，各自拿到什么</h3>
+<div class="scroll">
+<table>
+<tr><th style="width:22%">案例</th><th>跑完你手里会有什么</th></tr>
+<tr><td><b>案例A · 新手全链</b></td><td>一条从选品到广告的完整链路，四段的产物首尾相接——重点不是这个案例的结果，是你走过一遍，知道每段的输入输出长什么样</td></tr>
+<tr><td><b>案例B · 单点切入</b></td><td>你带进来的那个具体问题的解法（一份词表、一版文案、一套广告架构）——不需要从 S1 开始，但要把这一段依赖的输入先补齐</td></tr>
+<tr><td><b>案例C · 企业资料</b></td><td>系统在你自己的资料上跑出来的结果：你的成本结构、你的打法、你的类目积累——这一份的价值在于结果跟你的实际情况对得上，而不是通用建议</td></tr>
+</table>
+</div>
+<div class="note"><b>三份的差别不在能力，在起点。</b>同一套技能目录，同一套阶段划分——区别只是你从哪一步进去、手上已经有多少东西。所以选的时候，问自己一句：<b>我是想学这条链怎么走，还是想解决手头那一个具体问题？</b>答案不一样，进的门就不一样。</div>
+
+<h2 id="s-trap" style="border-bottom-color:var(--warn)"><span class="tag" style="background:var(--warn)">第四部分</span>装错的地方，它不会报错</h2>
+<p class="dek">这一节是全篇最该看的。下面九件事做错了，除了第三条会报一个看不懂的错，其余八条系统都不会提示——它会照常跑完，然后给你一个看起来完全正常的结果。</p>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:20%">容易出问题的地方</th><th style="width:40%">正确做法</th><th>做错了会怎样</th></tr>
+<tr><td>技能目录</td><td>装在系统级技能目录里，让四段都能读到同一套</td><td>某几个 Skill 调不起来，系统改用通用方式回答——话说得挺顺，但不是这套流程的做法</td></tr>
+<tr><td>项目模板</td><td>技能和模板要一起装，缺一不可</td><td>只装了技能没放模板，流程会跑，但该产出的节数出不全——而且它不会告诉你少了哪几节</td></tr>
+<tr><td class="you">用了映射盘 / 网络盘</td><td class="you">工具包<b>必须放本地盘</b>，路径越短越好（<code>D:\ck</code>）。<code>Z:\</code>、<code>\\服务器名\共享名</code> 一律不行</td><td class="you">这一条<b>会报错，但看不出原因</b>：写文件报 <b>267（ERROR_DIRECTORY）</b>，重试无效——沙箱根本访问不了映射盘</td></tr>
+<tr><td>路径没替换</td><td>开跑前 Ctrl+H 把 <code>{根目录}</code> 全部换成你自己的路径</td><td>在一个不存在的目录上干活，读不到资料就自己补一个合理的假设往下跑</td></tr>
+<tr><td class="you">整份口令一起丢进去</td><td class="you">一个窗口只粘一段，粘哪段跑哪段</td><td class="you"><b>抢跑</b>——它把后面几段的活提前干了，干在还没准备好的输入上，而且照样给你完整的产物</td></tr>
+<tr><td>压缩过的窗口继续出 HTML</td><td>看到「正在自动压缩上下文」就收尾，换个干净窗口重出</td><td>渲出来的 HTML 是压缩之前那一版——数据你改过了，报告里还是旧的，只能整段重来</td></tr>
+<tr><td>企业资料位置</td><td>按约定的目录层级放，目录名不要改</td><td>资料明明放了却读不到，等于白放；结论回到通用建议</td></tr>
+<tr><td>真实子 SKU</td><td>用你后台里真实存在的那一个</td><td>Bulk 表生成时用占位符填上，表看着正常，一上传全红</td></tr>
+<tr><td>案例数字</td><td>换成你自己的成本、价格、预算</td><td>拿演示数据算出来的利润和 ACOS，跟你的实际情况没关系</td></tr>
+</table>
+</div>
+<div class="note"><b>共同点是：除了映射盘那条，其余都不会报错。</b>系统很擅长在信息不全的时候把话说圆——读不到资料就用常识补，拿不到真实值就用占位符填，找不到模板就按通用方式写。<b>结果永远是完整的、格式漂亮的、看起来可以直接用的。</b>所以判断有没有跑对，不能只看"有没有出文件"。</div>
+<div class="note" style="border-left:4px solid var(--warn);border-radius:0 8px 8px 0"><b>它会推导，但不会替你确认事实。</b>工厂报价、后台 SKU、真实预算、你能不能接受某项认证成本——这些它一个都查不到，只能等你给。你不给，它就先假设一个继续跑。<b>要检查的不是"它有没有回答我"，是"它这一步用的输入，是我给的，还是它自己编的"。</b></div>
+<div class="note"><b>还有一个节奏问题：重的任务和轻的任务要分开安排时间。</b>出图、跑长报表、批量核验、还有从零选品那一步，一次几分钟到一小时不等。<b>把这些排到你不需要盯着的时段</b>，自己留出整块时间只做判断和调整——不然大半天都花在等进度条上。</div>
+
+<h2 id="s-begin" style="border-bottom-color:var(--s2)"><span class="tag" style="background:var(--s2)">第五部分</span>从今天起怎么开始</h2>
+<p class="dek">不用一次全上。第一次的目标是"跑通一段"，不是"跑完四段"。</p>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">① 五步，从装好到跑顺</h3>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:46px">步</th><th style="width:26%">做什么</th><th>做到什么程度算这一步过了</th></tr>
+<tr><td>1</td><td>装环境：技能目录和项目模板一起装</td><td>随便挑一段发个口令，它认得出来、也知道该去哪个目录找东西。只装了一半的话，它照样会回答你，但走的是通用方式</td></tr>
+<tr><td>2</td><td>选案例，打开口令台里对应的那份口令，把 <code>{根目录}</code> 换成你自己的路径<span style="font-weight:400;font-size:12.5px">（本地盘）</span></td><td>替换后文件里提到的每一个目录，你都能在自己电脑上真的点开——点不开就是路径没换对，别急着发口令</td></tr>
+<tr><td>3</td><td>拿一个你自己的品，先只跑一段</td><td>建议从 S2 起步：输入少、当天就能看到结果、错了也不贵。别第一次就上全链</td></tr>
+<tr><td>4</td><td>跑通一段之后，再往前后接</td><td>往前补 S1 的选款依据，往后让 S3、S4 用同一套卖点和词池——这时候你才会真正看懂"交接"是什么意思</td></tr>
+<tr><td>5</td><td>最后再谈企业资料和全链</td><td>资料先分级、再接入。分级没做就整批倒进去，等于一次性给了系统一堆真假混在一起的前提</td></tr>
+</table>
+</div>
+<div class="note"><b>顺序反过来是最常见的翻车方式。</b>很多人第一次就想把企业资料全接进去、四段一口气跑完——结果哪一段出了问题，都分不清是资料的锅还是流程的锅。<b>先用一个你熟悉的品跑通一段，你才有判断基准：</b>它跑出来的东西跟你自己的经验差多少，你一眼就知道。</div>
+
+<h3 style="font-size:16.5px;margin:26px 0 6px">② 哪些换成你自己的，哪些原样带走</h3>
+<div class="scroll">
+<table class="wide">
+<tr><th style="width:26%">这一项</th><th style="width:14%">怎么处理</th><th>为什么</th></tr>
+<tr><td>项目路径<span class="opt">（<code>{根目录}</code>）</span></td><td><b>必须换</b></td><td>换成<b>你自己的本地盘</b>路径，越短越好。不换，后面一连串"找不到文件"都源于这里；换成映射盘，直接报 267</td></tr>
+<tr><td>产品与类目资料</td><td><b>必须换</b></td><td>案例里的品不是你的品——成本、尺寸、竞品、季节性全都不一样</td></tr>
+<tr><td>企业资料</td><td><b>必须换</b></td><td>这一层本来就该是你自己的东西，用别人的等于没用</td></tr>
+<tr><td>MCP 与工具环境</td><td><b>按你的来</b></td><td>你装了哪些工具、开通了哪些数据源，跟我这边不一定一致；缺的那部分，用手动导出补上</td></tr>
+<tr><td>阶段划分与交接顺序</td><td>原样带走</td><td>这是整套系统的骨架。顺序改了，下一段就读不到它要的输入</td></tr>
+<tr><td>入口的用法</td><td>原样带走</td><td>"先选案例、再翻口令台那一份、再一段一段发"——入口逻辑不变，变的是入口里面填什么</td></tr>
+<tr><td>一个窗口一段</td><td>原样带走</td><td>整份丢进去会抢跑。这条跟你换不换品、换不换类目没关系，永远成立</td></tr>
+<tr><td>口令与目录约定</td><td>原样带走</td><td>名字改了不会报错，只会让下一段找不到东西，然后自己编一个继续跑</td></tr>
+</table>
+</div>
+<div class="note"><b>一句话：案例内容可以不同，系统的使用逻辑要学走。</b>今天所有具体的数字、品、词、图，都只是为了让流程看得见——它们会过期，流程不会。回去以后如果你只复制了我的结论，这套东西对你没有价值；<b>如果你复制的是"每一段该放什么进去、该在哪儿停下来自己拍板"，那换任何一个品都能再跑一遍。</b></div>
+
+<div class="foot">
+<h3>使用提醒</h3>
+<p style="margin:0 0 10px">今天演示的是一条路径，不是唯一答案。你的类目、工具环境、MCP 接入情况、资料完整度都跟我不同，跑出来的结论不一样是正常的——<b style="color:var(--warn)">要对齐的是流程，不是结论。</b>还有一句要记住：系统所有的判断都建立在你给的输入上，输入里缺的那一块，它不会举手，只会先替你假设一个。</p>
+<dl class="kv">
+<dt>这份文档管什么</dt><dd>只讲<b>上半场 Codex 怎么用</b>——每段该放什么进去、在哪儿停下来自己拍板。<b>口令本身不在这份里</b>，在口令台文档，那边按案例 A / B / C 分成三份，跟这份一起在 A 包里</dd>
+<dt>下半场看哪份</dt><dd>《使用说明书 · DPH 亚马逊运营 Agent 系统》，单独一份，在 B 包里。<b>那一份里还有装机步骤</b>，下半场要动手的就是它</dd>
+<dt>打开方式</dt><dd>建议用浏览器打开；需要纸质版直接 Ctrl + P 打印为 PDF，排版已针对打印做过处理</dd>
+<dt>深浅色</dt><dd>跟随系统主题自动切换，无需设置</dd>
+<dt>版本</dt><dd>8 月 22 日线上合并场 · 第一部分 Codex · 直读版</dd>
+</dl>
+</div>
+
+</div>

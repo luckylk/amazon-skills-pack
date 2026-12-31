@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Start the bundled read-only stdio MCP server directly from this folder (no install).
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec python3 -I -B "$DIR/mcp/server.py" "$@"

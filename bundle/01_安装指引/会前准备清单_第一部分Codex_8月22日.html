@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·22 线上合并场 · 第一部分 Codex · 会前准备清单</title>
+<style>
+:root{
+  --ink:#16202e;--ink2:#33445a;--muted:#6b7a8d;--line:#e2e8f0;
+  --paper:#fff;--bg:#f6f8fb;--warm:#fffaf0;
+  --brand:#0f7a6f;--brand-soft:#e6f4f1;
+  --gold:#b8860b;--gold-soft:#fdf6e3;
+  --red:#b42318;--red-soft:#fff1f0;
+  --serif:'Noto Serif SC','Source Han Serif SC','Songti SC',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'Cascadia Mono',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);padding:0 0 60px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+.cover{background:linear-gradient(155deg,#12313c,#0f7a6f);color:#fff;padding:38px 30px 32px;
+  margin:0 -18px 26px;border-radius:0 0 18px 18px}
+.cover .eb{font-size:11px;letter-spacing:.24em;opacity:.85;font-weight:700;margin-bottom:12px}
+.cover h1{font-family:var(--serif);font-size:32px;line-height:1.25;margin-bottom:6px;font-weight:800}
+.cover .h1sub{font-size:15px;opacity:.9;margin-bottom:14px}
+.cover .when{font-size:15px;line-height:1.9;opacity:.95}
+.cover .when b{font-size:17px}
+.venue{margin-top:14px;padding:13px 15px;border-radius:9px;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18)}
+.venue .vn{font-size:15.5px;font-weight:700;line-height:1.5}
+.venue .vn span{font-weight:400;font-size:13.5px;opacity:.85}
+.venue .va{font-size:13.5px;opacity:.82;margin-top:3px;line-height:1.6}
+.venue .vr{font-size:14px;margin-top:9px;padding-top:9px;
+  border-top:1px solid rgba(255,255,255,.16);line-height:1.7}
+.deadline{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:8px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  font-size:14.5px;font-weight:700}
+
+.lead{background:var(--warm);border-left:4px solid var(--gold);padding:16px 18px;
+  border-radius:0 10px 10px 0;margin-bottom:24px;font-size:15.5px;line-height:1.85}
+.lead b{color:var(--gold)}
+
+.pair{background:#12222f;color:#e8f0f5;border-radius:12px;padding:18px 20px;margin-bottom:28px;
+  font-size:14.5px;line-height:1.8}
+.pair b{color:#ffd98a}
+.pair .t{font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;margin-bottom:8px}
+
+.tier{margin:34px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+.tier .tn{font-family:var(--serif);font-size:22px;font-weight:800;line-height:1.35}
+.tier .td{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.7}
+.tier.b .tn{color:var(--muted)}
+
+.item{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,32,53,.05)}
+.item.dim{background:#fbfcfd}
+.item>h2{font-family:var(--serif);font-size:21px;line-height:1.35;margin-bottom:6px;
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+  background:var(--brand);color:#fff;font:800 15px/1 var(--sans)}
+.num.g{background:#94a3b8}
+.tag{font:700 11.5px/1 var(--sans);padding:5px 9px;border-radius:5px;letter-spacing:.03em}
+.t-must{background:var(--red-soft);color:var(--red)}
+.t-key{background:var(--gold-soft);color:var(--gold)}
+.t-rec{background:var(--brand-soft);color:var(--brand)}
+.t-onsite{background:#eef2f7;color:var(--muted)}
+.item p{margin:10px 0;color:var(--ink2)}
+.item ul{margin:10px 0 10px 20px}
+.item li{margin-bottom:6px;color:var(--ink2)}
+.why{font-size:14.5px;color:var(--muted);margin:8px 0 12px}
+.why b{color:var(--ink2)}
+
+h3{font-size:16px;margin:18px 0 8px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;
+  background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+th{background:#f1f5f9;text-align:left;padding:9px 11px;font-size:13px;font-weight:700;color:var(--ink2)}
+td{padding:10px 11px;border-top:1px solid var(--line);vertical-align:top;line-height:1.7}
+code{font-family:var(--mono);font-size:.9em;background:#eef2f7;padding:2px 6px;border-radius:4px;
+  overflow-wrap:break-word}
+pre{background:#12222f;color:#e8f0f5;font-family:var(--mono);font-size:13.5px;
+  padding:12px 15px;border-radius:8px;margin:10px 0;overflow-x:auto}
+
+.note{background:var(--brand-soft);border-left:3px solid var(--brand);
+  padding:12px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px;line-height:1.8}
+.warn{background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:12px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px;line-height:1.8}
+
+.check{background:#12222f;color:#e8f0f5;border-radius:14px;padding:26px 28px;margin:30px 0 20px}
+.check h2{font-family:var(--serif);font-size:22px;margin-bottom:6px;color:#fff}
+.check .sub{font-size:14px;opacity:.7;margin-bottom:18px}
+.check ul{list-style:none;margin:0}
+.check li{padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:15.5px;
+  display:flex;align-items:flex-start;gap:11px}
+.check li:last-child{border-bottom:0}
+.box{display:inline-block;width:17px;height:17px;flex:0 0 17px;margin-top:4px;
+  border:2px solid #6f8598;border-radius:4px}
+.check .opt{opacity:.62;font-size:13px;margin-left:4px}
+
+.foot{text-align:center;padding:26px 20px;margin-top:14px;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.foot .big{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:8px}
+.foot p{color:var(--muted);font-size:14.5px;line-height:1.85}
+.sign{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted);line-height:2}
+
+@media(max-width:600px){
+  body{font-size:15.5px}
+  .cover{padding:30px 22px 26px}.cover h1{font-size:26px}
+  .item{padding:18px 17px}.item>h2{font-size:19px}
+  .check{padding:22px 20px}
+  table{font-size:13.5px}th,td{padding:8px 9px}
+}
+@media print{
+  body{background:#fff}
+  .cover{background:#12313c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .item,.check,.foot,.pair{break-inside:avoid;box-shadow:none}
+  .check,.pair{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head><body>
+
+<div class="wrap">
+
+<div class="cover">
+  <div class="eb">8·22 线上合并场 · 第一部分</div>
+  <h1>Codex 会前准备清单</h1>
+  <div class="h1sub">这一份只管上半场。DPH 那半场的准备是<b>另一份</b>，两份都要看。</div>
+  <div class="when">
+    <b>8 月 22 日（周六）下午</b>　13:30 入场 · <b>14:00–17:00</b><br>
+    <span style="font-size:13.5px;opacity:.88">上半场 Codex 60 分钟　·　下半场 DPH 80 分钟　·　中间休息 + 答疑</span>
+  </div>
+  <div class="venue">
+    <div class="vn">腾讯会议<span>（线上 · 投屏演示）</span></div>
+    <div class="va">会议号与密码：<b>当天开课前发到群里</b></div>
+    <div class="vr">💻 <b>必须用电脑</b>　📄 口令、资料全部打包发群，回去自己跑</div>
+  </div>
+  <div class="deadline">⏰ 请在 8 月 21 日（周五）之前弄好</div>
+</div>
+
+<div class="lead">
+<b>先说结论：上半场 Codex 你不用动手。</b><br>
+这 60 分钟我讲逻辑、放我提前跑好的完整产物，<b>不带着现场跑</b> —— 三小时里塞两套东西，
+现场跟跑一定跟不完，跟不完比不跟更糟。<br>
+所以这份清单比 8 月 8 日那份<b>松得多</b>：真正当天要用的只有三条，
+剩下的都是<b>你回去自己跑的时候才需要</b>，现在不弄也不影响听课。
+</div>
+
+<div class="pair">
+  <div class="t">⚠️ 别只看这一份</div>
+  会前资料<b>分两包</b>，周五上午一起发群里：<br>
+  <b>A 包 · Codex（就是这一份）</b> —— 当天看演示，回去自己跑。<b>不弄也能听。</b><br>
+  <b>B 包 · DPH</b> —— 全场<b>唯一要你动手</b>的地方，<b>必须周六之前装好</b>，
+  否则下半场只能干看。准备清单：<b>DSH课前安装准备.html</b>（自己看）/
+  <b>DSH课前安装准备.md</b>（丢给 Codex 代装）。使用说明另发。
+</div>
+
+<div class="tier">
+  <div class="tn">第一档 · 周六当天要用的</div>
+  <div class="td">就三条。第 1 条硬性，第 2、3 条强烈建议 —— 尤其第 2 条，它还是下半场的安装工。</div>
+</div>
+
+<!-- ① -->
+<div class="item">
+  <h2><span class="num">1</span>电脑 + 稳定网络 <span class="tag t-must">必备</span></h2>
+  <ul>
+    <li><b>必须用电脑</b>，Windows / Mac 都可以 —— <b>手机、平板跟不了</b>，下半场要装东西、跑命令、看终端</li>
+    <li><b>提前装好「腾讯会议」</b>（电脑版）—— 当天在这里面开讲，别等到开场才下载<br>
+    <span style="font-size:13.5px;color:#6b7a8d">官网 meeting.tencent.com，装好登录一次确认能用就行，会议号当天发</span></li>
+    <li><b>插着电</b>（三个小时，靠电池撑不住）</li>
+    <li><b>网络要稳</b> —— 有条件的准备一个<b>手机热点备用</b></li>
+  </ul>
+  <div class="note">
+    <b>强烈建议：两块屏，或者一台电脑 + 一个手机/平板。</b><br>
+    手机单独登一个腾讯会议看我的投屏，<b>电脑屏幕留给你自己的界面</b>。<br>
+    下半场装 DPH 的时候，只有一块屏你要在"看我操作"和"自己操作"之间反复切窗口，很容易跟丢。
+  </div>
+</div>
+
+<!-- ② -->
+<div class="item">
+  <h2><span class="num">2</span>Codex 装好 <span class="tag t-key">强烈建议</span></h2>
+  <p class="why"><b>上半场不装也能听懂</b>（我演示，你看）。但有两个理由让你还是先装上。</p>
+
+  <div class="note" style="background:#fff4ed;border-left-color:#c2410c">
+    <b>理由一：它是下半场的安装工。</b><br>
+    DPH 那个包，你可以双击脚本自己装，<b>也可以直接把包扔给 Codex，说一句"帮我按 README 装好这个包"</b> ——
+    它会自己解压、自己跑、报错自己修。<br>
+    这也是当天上下半场的连接点之一：<b>上半场装好的东西，本身就是下半场的安装工具。</b>
+  </div>
+  <div class="note">
+    <b>理由二：回去要用它跑。</b><br>
+    当天所有口令、案例、Skill 工具包都会打包给你。<b>回去用自己的品跑一遍，才是这套东西真正起作用的时候</b> ——
+    现场看懂了但回去没装，一周之后就忘光了。
+  </div>
+
+  <h3>主路线：ChatGPT Plus</h3>
+  <ul>
+    <li>Codex 已安装并能正常打开</li>
+    <li><b>额度这次不用留很多</b> —— 当天不带跑，几乎不消耗。额度是留给你回去跑自己的品的</li>
+    <li><span style="color:#c2410c"><b>⚠️ 装过上一期 Skill 的：</b>用 <code>-Install -ReplaceExisting</code> 替换，脚本会自动备份旧的。<b>别手动删 skills 目录</b></span></li>
+  </ul>
+
+  <h3>备选方案（自己账号搞不定时，二选一）</h3>
+  <table>
+    <tr><th style="width:32%">方案</th><th>怎么弄</th><th style="width:20%">大概成本</th></tr>
+    <tr><td><b>① 临时买一个 Plus</b></td><td>闲鱼上有现成的临时账号，登录直接用</td><td><b>130–160 元</b></td></tr>
+    <tr><td><b>② CCSwitch 接第三方 API</b></td><td>接 Kimi K3、DeepSeek 等官方 API</td><td>按量计费</td></tr>
+  </table>
+  <div class="warn">
+    <b>实在装不上，当天也能听。</b>上半场是演示，不装照样看得懂。<br>
+    但<b>下半场的 DPH 是一定要装的</b> —— 那个不依赖 Codex，双击脚本就行，别把两件事混在一起放弃了。
+  </div>
+</div>
+
+<!-- ③ -->
+<div class="item">
+  <h2><span class="num">3</span>Codex 个性化指令 <span class="tag t-rec">5 分钟</span></h2>
+  <p class="why">能明显减少 AI 乱猜、过度发挥、没验证就交付。<b>五分钟的事，收益是长期的</b>，装了 Codex 就顺手做掉。</p>
+  <p><b>路径</b>：设置 → 个性化 → 自定义指令，把下面整段贴进去：</p>
+<pre>## 先想清楚再动手
+- 遇到不确定的内容主动询问，不要主观猜测。
+- 同一内容存在多种解读方向时，逐条罗列说明。
+- 发现更简单高效的处理方式，主动提出建议。
+- 遇到逻辑矛盾、信息缺失时及时停止，不强行处理。
+
+## 能简单就别复杂
+- 采用最简方式完成任务，不刻意增加复杂度。
+- 不为"后续可能使用"额外叠加多余功能与流程。
+- 内容、流程明显啰嗦冗余时，及时精简优化。
+
+## 只改该改的内容
+- 仅处理和当前任务直接相关的部分。
+- 不擅自改动周边无关内容、原有格式与备注。
+- 发现其他问题可以文字提醒，不要直接修改。
+
+## 文件删除安全
+- 禁止批量删除文件或目录。
+- 不要使用 del /s、rd /s、rmdir /s、Remove-Item -Recurse、rm -rf。
+- 需要删除文件时，只能一次删除一个明确路径的文件。
+- 如果需要批量删除文件，应停止操作，并请求用户手动删除。
+
+## 定好目标再执行
+- 提前明确任务完成标准，界定"做完"的范围。
+- 把单纯"执行动作"，升级为"完成动作 + 结果验证"。
+- 复杂多步骤任务，先梳理步骤清单，并说明每一步的验收标准。</pre>
+  <p>另外两项设置：「个性」选 <b>务实</b>；「记忆」开关按自己需要开。</p>
+  <div class="warn">
+    <b>「文件删除安全」那一段不要删。</b><br>
+    Codex 有执行系统命令的能力，这段是给它上的保险 —— 一次只删一个明确路径的文件，
+    要批量删就停下来问你。
+  </div>
+</div>
+
+<div class="tier b">
+  <div class="tn">第二档 · 回去自己跑的时候才需要</div>
+  <div class="td">下面这四条<b>周六当天全都用不到</b>。现在不弄，一点不影响听课。<br>
+  留在这儿是因为你回去跑自己的品时会用上 —— <b>到那时再回头翻这几条</b>，别现在给自己加压。</div>
+</div>
+
+<!-- ④ -->
+<div class="item dim">
+  <h2><span class="num g">4</span>Python <span class="tag t-onsite">会后再弄</span></h2>
+  <p class="why"><b>为什么要：</b>全程都要解析 Excel —— 工厂报价单、关键词表、广告报表都靠它读。<b>没有 Python，一半的环节跑不动。</b></p>
+  <p>不用自己折腾 —— <b>让 Codex 帮你装</b>。装好 Codex 后，把下面这段原封不动贴给它：</p>
+<pre>帮我检查这台电脑有没有 Python，没有就帮我装一个，
+然后安装 pandas 和 openpyxl，
+装完跑 python --version 验证给我看</pre>
+  <p>它要执行命令时，点「允许」就行。看到它打印出版本号（比如 <code>Python 3.12.4</code>）就算成了。</p>
+  <div class="note">
+    <b>这本身就是这套东西的使用方式</b> —— 你说人话，它去干活，要动系统时问你一句。<br>
+    第一次用 Codex 的，<b>拿这件事练手正合适</b>：目标明确、有验证标准、出错也不要紧。
+  </div>
+</div>
+
+<!-- ⑤ -->
+<div class="item dim">
+  <h2><span class="num g">5</span>MCP 数据账号 <span class="tag t-onsite">会后再弄</span></h2>
+  <p class="why"><b>当天完全不需要。</b>我演示用的是提前跑好的产物。你回去跑自己的品时，这几个决定了数据是真的还是估的。</p>
+  <table>
+    <tr><th style="width:22%">MCP</th><th style="width:20%">必要性</th><th>用来做什么</th></tr>
+    <tr><td><b>西柚洞察</b></td><td><b>先配这个</b><br><span style="font-size:13px;color:#6b7a8d">公测期免费<br>注册即得 20,000 Credit/月</span></td><td>42 个工具，全链路都能用 —— 类目季节性与预测、价格段分布、新秀榜、关键词 ABA 与建议竞价、竞品广告趋势</td></tr>
+    <tr><td><b>Sorftime</b></td><td>强烈建议<br><span style="font-size:13px;color:#6b7a8d">新手约 39 元/月</span></td><td>市场容量、竞品数据、类目趋势、关键词 —— 选品那一段最核心的数据源</td></tr>
+    <tr><td><b>SIF</b></td><td>建议<br><span style="font-size:13px;color:#6b7a8d">目前只有年付</span></td><td>关键词流量、ABA 排名、建议竞价、转化数据</td></tr>
+    <tr><td><b>卖家精灵</b></td><td>已有就接上</td><td>选品 + 关键词两条线都能覆盖，可作为上面几个的综合替代</td></tr>
+  </table>
+  <div class="note">
+    <b>三家的优惠渠道我整理成一份单独的文档了</b>（《MCP 优惠合集》），<b>跟这份清单一起发群里</b>，
+    要买的照着上面的码走。<br>
+    <b>预算紧的先配西柚</b> —— 公测期免费，注册就有额度，选品、词库、广告三段都能用上。
+  </div>
+  <div class="warn">
+    <b>一个都不配也能跑通流程。</b>没有 MCP 时，技能会自动降级成「你手工导出表格、AI 来清洗分析」——
+    流程照走，只是多你一步导出。<br>
+    <b>⏱ 顺带记一个实测数据</b>（用来估自己的时间）：清洗关键词耗时 ≈ 3.7 分钟 + 词数 × 3.66 秒。
+    西柚 258 词约 19.5 分钟，卖家精灵 952 词约 62 分钟，SIF 1,111 词约 71 分钟。
+  </div>
+</div>
+
+<!-- ⑥ -->
+<div class="item dim">
+  <h2><span class="num g">6</span>Cowart MCP / CCSwitch <span class="tag t-onsite">会后再弄</span></h2>
+  <table>
+    <tr><th style="width:30%">工具</th><th>什么时候用</th></tr>
+    <tr><td><b>Cowart MCP</b></td><td>视觉环节改图用 —— 局部修改、换背景、调细节。<b>回去做图一定会用到</b></td></tr>
+    <tr><td><b>CCSwitch</b></td><td>接第三方 API 的方案（第 2 条里的备选 ②）。ChatGPT 账号有问题的才需要</td></tr>
+  </table>
+  <p>两个装起来都很快，完整教程在工具包 <code>docs/</code> 里。</p>
+</div>
+
+<!-- ⑦ -->
+<div class="item dim">
+  <h2><span class="num g">7</span>即梦会员 <span class="tag t-onsite">想做视频才要</span></h2>
+  <p class="why">视觉环节最后要出产品视频，视频这一段统一在即梦里生成。约 45 元 / 月，官网 <code>jimeng.jianying.com</code>（剪映旗下，抖音号或手机号登录）。</p>
+  <div class="note">
+    <b>不充完全不影响。</b>分镜、提示词、垫图这些前置工作照样跑得出来，只是最后不出成片。<br>
+    视频最后的拼接加工建议用剪映做 —— <b>这套系统只负责到"生成素材"这一步。</b>
+  </div>
+</div>
+
+<div class="tier">
+  <div class="tn">当天怎么进</div>
+  <div class="td">会议号当天才发，下午请留意群消息。</div>
+</div>
+
+<div class="item">
+  <table>
+    <tr><th style="width:24%">时间</th><th>做什么</th></tr>
+    <tr><td><b>13:00–13:30</b></td><td>我在群里发<b>腾讯会议号 + 密码</b>，大家陆续进会</td></tr>
+    <tr><td><b>13:30–14:00</b></td><td><b>入场 + 自检。</b>DPH 没装好的这半小时提出来，我一个个看</td></tr>
+    <tr><td><b>14:00</b></td><td>人齐就开讲（正式开始）</td></tr>
+    <tr><td>14:10–15:10</td><td><b>上半场 · Codex</b>（演示为主，你不用动手）</td></tr>
+    <tr><td>15:10–15:20</td><td>休息</td></tr>
+    <tr><td>15:20–16:40</td><td><b>下半场 · DPH</b>（<b>这一段要动手</b>）</td></tr>
+    <tr><td>16:45–17:00</td><td>收尾 + 连麦答疑</td></tr>
+  </table>
+  <div class="warn">
+    <b>强烈建议 13:30 就进来。</b>这半小时是全场唯一能一对一看你环境的时间 ——
+    <b>尤其是 DPH 没装成的</b>，过了 14:00 就开讲了，中途卡住只能等答疑环节。
+  </div>
+  <h3>当天三条纪律</h3>
+  <ul>
+    <li>全员静音，摄像头不用开。有问题打字，答疑环节再连麦</li>
+    <li>口令和资料<b>周五就发给你了</b>，不用等我在聊天区发</li>
+    <li>下半场装东西那一步，<b>装好了在聊天区打个 1</b>。我靠这个判断能不能往下走</li>
+  </ul>
+  <div class="note">
+    <b>卡住了怎么办：</b>这场全程只有我一个人讲，<b>没有助教</b>，所以答疑是分段集中的 ——
+    先在聊天区打字说一声，我每讲完一段会停下来看聊天区。最后留了时间专门答疑，
+    可以连麦，也可以共享屏幕大家一起看。<br>
+    <b>还没解决的，课后私下找我，一对一看。</b>
+  </div>
+</div>
+
+<div class="check">
+  <h2>8 月 21 日（周五）睡前对一遍</h2>
+  <div class="sub">前四条打勾就够了，后面几条是回去慢慢弄的</div>
+  <ul>
+    <li><span class="box"></span>电脑能用，插着电</li>
+    <li><span class="box"></span>腾讯会议已装好，<b>提前登录过一次</b></li>
+    <li><span class="box"></span>网络稳定，手机热点备用 <span class="opt">断线重连回来会跟丢</span></li>
+    <li><span class="box"></span><b>DPH 已装好，能打开团队面板</b> <span class="opt">← 全场唯一硬性要求，见 B 包清单</span></li>
+    <li><span class="box"></span>Codex 已安装，能正常打开 <span class="opt">强烈建议，它是 DPH 的安装工</span></li>
+    <li><span class="box"></span>Codex 个性化指令已贴 <span class="opt">5 分钟</span></li>
+    <li><span class="box"></span>第二块屏 / 手机能单独看投屏 <span class="opt">强烈建议</span></li>
+    <li><span class="box"></span>Python 装好 <span class="opt">回去跑才需要</span></li>
+    <li><span class="box"></span>西柚 MCP 已配 <span class="opt">免费，回去跑才需要</span></li>
+    <li><span class="box"></span>Sorftime / SIF 已配 <span class="opt">可选，回去跑才需要</span></li>
+    <li><span class="box"></span>即梦会员 <span class="opt">想做视频才需要</span></li>
+  </ul>
+</div>
+
+<div class="foot">
+  <div class="big">准备中卡住了，直接在群里问</div>
+  <p>
+    别自己憋着 —— 线上不比线下，当天再解决就真的来不及了。<br>
+    <b>周五问，我这边都来得及帮你看；周六早上问，就只能碰运气了。</b>
+  </p>
+</div>
+
+<div class="sign">
+  8·22 线上合并场 · 第一部分 Codex · 会前准备清单<br>
+  主讲 叶文坚｜跨境者说干货 · 星空的跨境圈子
+</div>
+
+</div>
+</body></html>

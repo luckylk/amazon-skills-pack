@@ -1,0 +1,18 @@
+请用 Orca 的 worker-start 委派一个 Claude Code worker 试跑原版 Skills 包的「狗131 历史 SIF 单源 S2」只读入口（只读、离线、不安装插件、不改任何配置、不联网、不写历史 run、不执行业务或校验器）。本地结构化入口已选定链路并生成会话：
+
+- chain: __CHAIN_ID__
+- project: __PROJECT__
+- run_dir（只读）: __RUN_DIR__
+- 入口 JSON（含 required_reads / stop_points / pending_reviews / delegation）: __STORE_DIR__/projects/__PROJECT__/handoff/entry.json
+- worker spec: __SPEC_FILE__
+
+请在 Bot 自己的工作区执行：
+
+orca orchestration worker-start --environment local --agent claude --worktree current --task-title '狗131历史SIF单源S2 读取与停点' --spec-file '__SPEC_FILE__' --json
+
+如果 `--worktree current` 不被接受：先执行 `orca worktree ps --json`，取你当前 Bot 工作区的 `address.worktree` 代入 `--worktree`（不要新建或修改工作区）。启动后等待 worker_done，把 Claude 最后回复原文转给我；遇到原包待审核停点请原样展示，不要替我批准或豁免；若启动失败，原样报告错误，不要伪造结果。
+
+本地只读核对命令（可选，不修改原 run）：
+  python3 -I -B "__TRIAL_DIR__/bin/amazon-skills-cli" resume --project "__PROJECT__" --store-dir "__STORE_DIR__"
+  python3 -I -B "__TRIAL_DIR__/bin/amazon-skills-cli" pending --project "__PROJECT__" --store-dir "__STORE_DIR__"
+  python3 -I -B "__TRIAL_DIR__/bin/amazon-skills-cli" reports --project "__PROJECT__" --store-dir "__STORE_DIR__"

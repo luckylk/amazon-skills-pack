@@ -1,0 +1,6 @@
+# 1688 本地详情（选配）。路径必须改成你本机 install 打印出来的绝对路径。
+# 改完后完全退出再开 Codex。
+[mcp_servers.1688_scraper]
+command = "把这里换成：本夹/.venv/bin/python   （Windows：本夹\\.venv\\Scripts\\python.exe）"
+args = ["把这里换成：本夹/server.py"]
+startup_timeout_sec = 60

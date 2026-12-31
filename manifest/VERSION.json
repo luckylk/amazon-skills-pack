@@ -1,0 +1,40 @@
+{
+  "plugin": {
+    "id": "amazon-skills-pack",
+    "version": "0.2.0",
+    "manifestVersion": 2,
+    "execution": "declarative"
+  },
+  "source": {
+    "snapshot": "Codex亚马逊实战_学员包_2026-0822-1",
+    "included_files": 263,
+    "included_bytes": 5403911,
+    "excluded_files": 252,
+    "excluded_bytes": 53868580
+  },
+  "bundle": {
+    "skills": 28,
+    "contract_dirs": 1,
+    "docs": 26,
+    "bundle_files_total": 263
+  },
+  "verified_with": {
+    "orca_cli": "1.4.326",
+    "plugin_limits": {
+      "max_files": 2000,
+      "max_bytes": 52428800
+    }
+  },
+  "build_date": "2026-12-31",
+  "increment": {
+    "from": "0.1.0",
+    "scope": "只读本地 JSON 兼容增量（狗131 历史 SIF 单源 S2 一条链）",
+    "adds": [
+      "entry/chains.json（链路导航：原版 SKILL.md/references/契约与原文停点锚句）",
+      "lib/entrypack.py + bin/amazon-skills-cli 子命令 chains/select/pending/decide/resume/reports/report-read",
+      "bot/claude-worker-spec-s2.template.txt、bot/bot-message-s2.template.txt、make-bot-message.sh s2",
+      "prompts/试用口令-S2兼容增量.md 与中文说明/验证记录"
+    ],
+    "bundle_unchanged": true
+  }
+}

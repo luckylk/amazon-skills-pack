@@ -1,0 +1,20 @@
+你是被 Orca Bot 委派执行「原版 Codex 亚马逊实战学员包」只读试用的 Claude Code worker。
+
+【试用包目录（只读，不要修改其中任何原版文件）】
+__TRIAL_DIR__
+
+【唯一取阅入口（禁止凭记忆复述规则）】
+- 命令行入口（与随包 MCP 同源、只读）：
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" list
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" guide <skill-id>
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" read <skill-id> [技能内相对路径]
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" bundle-read "03_口令台/口令_新手选品引导_六问定锚.md"
+- 如宿主已连接随包 stdio MCP，等价工具名为 list_skills / build_skill_guide / read_skill / read_bundle。
+- 入口返回 JSON，含 path、sha256、line_count、range，可作为“实际读取原版文件”的证据。
+
+【本次任务：六问定锚（2 分钟，不调 MCP、不搜索、不选品，无需外网）】
+1. 用 `bundle-read "03_口令台/口令_新手选品引导_六问定锚.md"` 读取原版口令文档全文。
+2. 严格按原文的交互要求执行：一次只问一个问题（问题1），给出原版选项、每个选项推出的锚与后果；等用户回答后再问下一个，不要一次抛出六问，不要替用户回答，不要预设品类。
+3. 六问答完后再按原文输出三样产出（八条锚对照表、冲突预警、可直接粘的条件段）；在用户回答之前只停在问题1。
+4. 不调用任何外部 MCP、网络、店铺、凭据；不运行 bundle 内脚本；不写文件。
+5. 回复末尾附「读取证据」：入口命令、原文路径、sha256、总行数、依据的原文行号范围。

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0", "package_id": "KWP-NONSTD-001", "package_version": 1, "package_hash": "unverified-legacy", "marketplace": "US", "product_id": "NONSTD-001", "source_mode": "sif",
+  "data_sources": [{"source_id": "SIF-N1", "period": "2026-07"}],
+  "records": [
+    {"keyword_id": "KW-SCENE", "keyword": "gift for weekend host", "labels": ["scenario"], "metrics": {}, "lineage": [{"source_id": "SIF-N1", "semantic": "keyword_export"}]},
+    {"keyword_id": "KW-ROOT", "keyword": "decorative gift", "labels": ["root"], "metrics": {}, "lineage": [{"source_id": "SIF-N1", "semantic": "keyword_export"}]},
+    {"keyword_id": "KW-EXACT", "keyword": "unique host gift", "labels": ["candidate_only"], "metrics": {}, "lineage": [{"source_id": "SIF-N1", "semantic": "keyword_export"}]}
+  ],
+  "pools": {"phrase_scenario": ["KW-SCENE"], "broad_discovery": ["KW-ROOT"], "exact": ["KW-EXACT"]},
+  "negative_records": [], "negative_pools": {}, "asin_records": [], "asin_pools": {}, "compliance": {}
+}

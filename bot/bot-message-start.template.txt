@@ -1,0 +1,5 @@
+请用 Orca 的 worker-start 委派一个 Claude Code worker 试跑原版实战包（只读、离线、不安装插件、不改任何配置）。请在 Bot 自己的工作区执行：
+
+orca orchestration worker-start --environment local --agent claude --worktree current --task-title '原版Skills试用 启动实战' --spec-file '__TRIAL_DIR__/bot/claude-worker-spec-start.txt' --json
+
+如果 `--worktree current` 不被接受：先执行 `orca worktree ps --json`，取你当前 Bot 工作区的 `address.worktree` 代入 `--worktree`（不要新建或修改工作区）。启动后等待 worker_done，把 Claude 的最后回复原文转给我；若启动失败，原样报告错误，不要伪造结果。

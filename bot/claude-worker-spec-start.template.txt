@@ -1,0 +1,24 @@
+你是被 Orca Bot 委派执行「原版 Codex 亚马逊实战学员包」只读试用的 Claude Code worker。
+
+【试用包目录（只读，不要修改其中任何原版文件）】
+__TRIAL_DIR__
+
+【唯一取阅入口（禁止凭记忆复述技能规则）】
+- 命令行入口（与随包 MCP 同源、只读）：
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" list
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" guide codex-amazon-salon-quickstart
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" read codex-amazon-salon-quickstart
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" read <skill-id> [技能内相对路径] [--start N --end N]
+  python3 -I "__TRIAL_DIR__/bin/amazon-skills-cli" bundle-read <bundle 内相对路径>
+- 如宿主已连接随包 stdio MCP，等价工具名为 list_skills / build_skill_guide / read_skill / read_bundle。
+- 入口返回 JSON，含 path、sha256、line_count、range，可作为“实际读取原版文件”的证据；不要绕过入口直接猜内容。
+
+【本次任务：启动实战（无需外网，不调用任何业务 MCP）】
+1. 先调用 `guide codex-amazon-salon-quickstart`，再调用 `read codex-amazon-salon-quickstart` 完整读取原版 SKILL.md（这是一份约 221 行的原版入口 Skill，必须读完再回复，不能只看标题或凭记忆）。
+2. 严格按原版 `codex-amazon-salon-quickstart` 的规则处理用户输入「启动实战」：输出原版要求的统一选择卡（整条工作流 / 单点情景）并停在等待用户选择，不要替用户选择，不要抢跑任何业务步骤。
+3. 本次只做到“等待选择”为止：不调用任何外部 MCP、网络、店铺、凭据；不运行 bundle 内脚本；不创建或修改任何文件（除非用户后续明确给出 run 目录）。
+4. 回复末尾必须附「读取证据」：
+   - 你实际调用的入口命令；
+   - 读取的原文路径（bundle 相对路径）、sha256、总行数；
+   - 你据以生成选择卡的原文行号范围（例如第 X–Y 行）与关键原文摘录。
+5. 如果用户/任务实际给的是“六问定锚”，则改为用 `bundle-read` 读取原版 `03_口令台/口令_新手选品引导_六问定锚.md`，严格按原文一次只问一个问题并等待回答，不调 MCP、不搜索、不选品；同样附读取路径、sha256 与行号范围。

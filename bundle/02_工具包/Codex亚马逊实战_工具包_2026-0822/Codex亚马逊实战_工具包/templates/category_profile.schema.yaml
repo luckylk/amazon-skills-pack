@@ -1,0 +1,25 @@
+schema_version: "2.0"
+edition: salon-v2
+category_id: ""
+category_name_zh: ""
+category_display_name: ""  # 用户原始自由输入，不限预置类目
+category_relative_path: "" # 可为层级路径，必须位于用户给定资料包根目录内
+marketplace: "US"
+profile_version: "1.0.0"
+product_forms: []  # standard | semi_standard | non_standard
+default_product_form: "semi_standard"
+target_customers: []
+purchase_scenarios: []
+required_attributes: []
+compliance_constraints: []
+keyword_dimensions: []
+visual_priorities: []
+ad_constraints: []
+source_sop_files: []
+data_pack_sources: []
+skill_patches: {}
+validation:
+  status: "draft"  # draft | validated | retired
+  validated_by: ""
+  validated_at: ""
+updated_at: ""

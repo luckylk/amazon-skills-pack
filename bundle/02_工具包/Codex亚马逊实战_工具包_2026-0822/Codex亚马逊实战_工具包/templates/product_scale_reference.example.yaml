@@ -1,0 +1,10 @@
+﻿title: 棉签棉垫收纳罐 · 真实比例基准（同一基线，按实测尺寸缩放）
+output: 比例基准图.png
+canvas: { w: 1600, h: 900, bg: "#F2F1EF" }
+baseline_pct: 78
+tallest_height_pct: 58
+gap_pct: 7
+products:
+  - { name: "圆筒款",  photo: 'D:\共享\_真实店铺_不外发\A店_老店\US\棉签棉垫收纳罐\03_优化轮次\2026-08-10_综合诊断\产品垫图\高级A+\IMG04_B0GR8ZKRXR_round_pad_main.jpg', height_cm: 11.5, width_cm: 7.0 }
+  - { name: "2-in-1", photo: 'D:\共享\_真实店铺_不外发\A店_老店\US\棉签棉垫收纳罐\03_优化轮次\2026-08-10_综合诊断\产品垫图\高级A+\IMG03_B0GR8ZTRVV_2in1_main.jpg', height_cm: 8.0,  width_cm: 9.7 }
+  - { name: "钻石纹",  photo: 'D:\共享\_真实店铺_不外发\A店_老店\US\棉签棉垫收纳罐\03_优化轮次\2026-08-10_综合诊断\产品垫图\高级A+\IMG06_B0GR7XNGCL_diamond_swab_main.jpg', height_cm: 7.8,  width_cm: 8.5 }

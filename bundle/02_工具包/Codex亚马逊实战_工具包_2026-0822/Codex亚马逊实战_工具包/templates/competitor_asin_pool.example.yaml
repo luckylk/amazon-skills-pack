@@ -1,0 +1,29 @@
+schema_version: "1.0"
+edition: salon-v2
+marketplace: "US"
+generated_at: "YYYY-MM-DD"
+source_skill: "amazon-salon-workflow"
+source_mcp: "sorftime|sellersprite|manual"
+source_reports:
+  market_report: "生成报告/01_市场穿透报告.md"
+  product_profile: "生成报告/01_product_profile.yaml"
+  phase_s1: "生成报告/阶段_S1_选品可行性研究报告.md"
+product_context:
+  product_type: ""
+  core_keywords: []
+  target_price_band: ""
+  category: ""
+asin_pool:
+  similar_competitors: []
+  new_release_competitors: []
+  pat_candidates: []
+  brand_terms_review: []
+limits:
+  similar_target_count: 10
+  new_release_target_count: 10
+  max_total_after_dedup: 20
+rules:
+  no_fabricated_asins: true
+  insufficient_count_note_required: true
+  competitor_brands_for_ads_only: true
+notes: []

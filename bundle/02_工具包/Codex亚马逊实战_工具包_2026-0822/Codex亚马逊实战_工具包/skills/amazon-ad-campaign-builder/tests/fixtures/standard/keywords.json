@@ -1,0 +1,433 @@
+{
+  "schema_version": "2.0",
+  "package_id": "KWP-STD-001",
+  "package_version": 1,
+  "package_hash": "sha256:d1af8a7735c5c0b20aee166fb34d2236f39813c298cfb14da68be39096e3e279",
+  "supersedes": null,
+  "change_reason": "initial",
+  "run_id": "RUN-STD-001",
+  "run_mode": "production",
+  "demo_label": null,
+  "marketplace": "US",
+  "product_id": "STD-001",
+  "source_mode": "sif",
+  "source_line_policy": "isolated",
+  "data_sources": [
+    {
+      "source_id": "SIF-001",
+      "provider": "sif",
+      "acquisition_method": "file",
+      "relative_path": "tests/fixtures/standard/sif_keywords.xlsx",
+      "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_sheet": "Keywords",
+      "marketplace": "US",
+      "as_of": "2026-07-31",
+      "period": {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "month": "2026-07",
+        "timezone": "America/Los_Angeles"
+      },
+      "units": {
+        "cpc": "USD"
+      },
+      "field_mapping": {
+        "keyword": "keyword",
+        "cpc": "cpc"
+      },
+      "missing_fields": []
+    }
+  ],
+  "mcp": {
+    "status": "skipped",
+    "skipped_reason": "fixture_file_only",
+    "calls": []
+  },
+  "records": [
+    {
+      "keyword_id": "KW-EXACT-1",
+      "keyword": "standard replacement part",
+      "normalized_keyword": "standard replacement part",
+      "source_keyword": "standard replacement part",
+      "disposition": "retained",
+      "retention_status": "retained_core",
+      "claim_restricted": false,
+      "labels": [
+        "core"
+      ],
+      "six_dimensions": {
+        "D1": [],
+        "D2": [
+          "replacement"
+        ],
+        "D3": [],
+        "D4": [],
+        "D5": [],
+        "D6": [
+          "product"
+        ]
+      },
+      "metrics": {
+        "cpc": {
+          "value": 1.0,
+          "status": "provided",
+          "source_id": "SIF-001",
+          "semantic": "third_party_cpc_signal",
+          "period": {
+            "start": "2026-07-01",
+            "end": "2026-07-31",
+            "month": "2026-07"
+          },
+          "currency": "USD"
+        }
+      },
+      "coverage": {
+        "confirmed_competitor_count": 1,
+        "competitor_coverage_count": 1,
+        "competitor_asins": [
+          "B0ABCDEF12"
+        ],
+        "coverage_ratio": 1.0,
+        "coverage_missing_reason": null,
+        "export_observed_asins": [
+          "B0ABCDEF12"
+        ]
+      },
+      "listing_eligibility": {
+        "allowed": true,
+        "blocked_reasons": []
+      },
+      "ad_eligibility": {
+        "allowed": true,
+        "blocked_reasons": []
+      },
+      "unassigned_reason": null,
+      "lineage": [
+        {
+          "source_id": "SIF-001",
+          "source_sheet": "Keywords",
+          "source_row": 2,
+          "semantic": "keyword_export"
+        }
+      ]
+    },
+    {
+      "keyword_id": "KW-PHRASE-1",
+      "keyword": "replacement part for model x",
+      "normalized_keyword": "replacement part for model x",
+      "source_keyword": "replacement part for model x",
+      "disposition": "retained",
+      "retention_status": "retained_feature",
+      "claim_restricted": false,
+      "labels": [
+        "compatibility"
+      ],
+      "six_dimensions": {
+        "D1": [],
+        "D2": [
+          "replacement"
+        ],
+        "D3": [],
+        "D4": [],
+        "D5": [
+          "model x"
+        ],
+        "D6": [
+          "product"
+        ]
+      },
+      "metrics": {},
+      "coverage": {
+        "confirmed_competitor_count": 1,
+        "competitor_coverage_count": 0,
+        "competitor_asins": [],
+        "coverage_ratio": 0.0,
+        "coverage_missing_reason": null,
+        "export_observed_asins": []
+      },
+      "listing_eligibility": {
+        "allowed": true,
+        "blocked_reasons": []
+      },
+      "ad_eligibility": {
+        "allowed": true,
+        "blocked_reasons": []
+      },
+      "unassigned_reason": null,
+      "lineage": [
+        {
+          "source_id": "SIF-001",
+          "source_sheet": "Keywords",
+          "source_row": 3,
+          "semantic": "keyword_export"
+        }
+      ]
+    },
+    {
+      "keyword_id": "KW-BROAD-1",
+      "keyword": "replacement part",
+      "normalized_keyword": "replacement part",
+      "source_keyword": "replacement part",
+      "disposition": "retained",
+      "retention_status": "retained_discovery",
+      "claim_restricted": false,
+      "labels": [
+        "root"
+      ],
+      "six_dimensions": {
+        "D1": [],
+        "D2": [
+          "replacement"
+        ],
+        "D3": [],
+        "D4": [],
+        "D5": [],
+        "D6": [
+          "root"
+        ]
+      },
+      "metrics": {},
+      "coverage": {
+        "confirmed_competitor_count": 1,
+        "competitor_coverage_count": 0,
+        "competitor_asins": [],
+        "coverage_ratio": 0.0,
+        "coverage_missing_reason": null,
+        "export_observed_asins": []
+      },
+      "listing_eligibility": {
+        "allowed": true,
+        "blocked_reasons": []
+      },
+      "ad_eligibility": {
+        "allowed": true,
+        "blocked_reasons": []
+      },
+      "unassigned_reason": null,
+      "lineage": [
+        {
+          "source_id": "SIF-001",
+          "source_sheet": "Keywords",
+          "source_row": 4,
+          "semantic": "keyword_export"
+        }
+      ]
+    }
+  ],
+  "listing_pools": {
+    "title_candidates": [
+      "KW-EXACT-1"
+    ],
+    "highlights_candidates": [
+      "KW-EXACT-1"
+    ],
+    "bullet_feature": [
+      "KW-PHRASE-1"
+    ],
+    "bullet_scenario": [],
+    "description_aplus": [
+      "KW-PHRASE-1"
+    ],
+    "search_terms_candidates": [
+      "KW-BROAD-1"
+    ],
+    "attributes": [
+      "KW-PHRASE-1"
+    ],
+    "qa": [],
+    "fitment_review": [
+      "KW-PHRASE-1"
+    ]
+  },
+  "pools": {
+    "exact": [
+      "KW-EXACT-1"
+    ],
+    "exact_p1": [
+      "KW-EXACT-1"
+    ],
+    "exact_p2": [],
+    "phrase_feature": [
+      "KW-PHRASE-1"
+    ],
+    "phrase_scenario": [],
+    "broad_discovery": [
+      "KW-BROAD-1"
+    ],
+    "observe": []
+  },
+  "negative_records": [
+    {
+      "negative_id": "NEG-1",
+      "expression": "unrelated accessory",
+      "match_type": "phrase",
+      "reason": "pollution",
+      "lineage": [
+        {
+          "source_id": "SIF-001",
+          "semantic": "pollution_review"
+        }
+      ]
+    }
+  ],
+  "negative_pools": {
+    "exact": [],
+    "phrase": [
+      "NEG-1"
+    ]
+  },
+  "asin_records": [
+    {
+      "asin_id": "ASIN-1",
+      "asin": "B0ABCDEF12",
+      "labels": [
+        "direct_competitor"
+      ],
+      "metrics": {},
+      "lineage": [
+        {
+          "source_id": "SIF-001",
+          "semantic": "competitor_pool"
+        }
+      ]
+    }
+  ],
+  "asin_pools": {
+    "pat_candidates": [
+      "ASIN-1"
+    ],
+    "defense_candidates": [],
+    "brand_review": []
+  },
+  "compliance": {
+    "blacklist_source": "COMPLIANCE-001",
+    "removed_terms": [],
+    "brand_isolated_terms": [],
+    "claim_restricted_terms": []
+  },
+  "conservation": {
+    "raw_rows": 3,
+    "blank_keyword_rows": 0,
+    "invalid_rows": 0,
+    "normalized_valid_rows": 3,
+    "unique_keywords": 3,
+    "merged_duplicate_rows": 0,
+    "disposition_counts": {
+      "retained": 3,
+      "observe": 0,
+      "brand_isolated": 0,
+      "compliance_negative": 0,
+      "low_relevance_negative": 0
+    },
+    "records_count": 3
+  },
+  "analysis": {
+    "traffic_concentration": {
+      "status": "unavailable",
+      "source_id": null,
+      "top10_share": null,
+      "keywords_to_80pct": null
+    },
+    "seasonality": {
+      "status": "unavailable",
+      "source_ids": [],
+      "classification": "unknown",
+      "as_of": null
+    },
+    "competitor_coverage": {
+      "confirmed_competitor_count": 1,
+      "source_id": "SIF-001"
+    },
+    "metric_fill_rates": {
+      "cpc": 0.3333333333
+    }
+  },
+  "handoff": {
+    "strategy_brief_inputs": {
+      "package_ref": {
+        "package_id": "KWP-STD-001",
+        "package_version": 1,
+        "package_hash": "sha256:d1af8a7735c5c0b20aee166fb34d2236f39813c298cfb14da68be39096e3e279"
+      },
+      "source_refs": [
+        "SIF-001"
+      ],
+      "pool_counts": {
+        "exact": 1,
+        "phrase_feature": 1,
+        "broad_discovery": 1,
+        "pat_candidates": 1
+      },
+      "market_signals": {
+        "cpc_source": "SIF-001"
+      },
+      "data_caveats": [
+        "fixture_evidence"
+      ],
+      "strongest_counterargument": "Fixture validates the contract, not live demand."
+    },
+    "ad_plan_pool_mapping": {
+      "exact": {
+        "target_type": "keyword",
+        "match_type": "exact"
+      },
+      "phrase_feature": {
+        "target_type": "keyword",
+        "match_type": "phrase"
+      },
+      "phrase_scenario": {
+        "target_type": "keyword",
+        "match_type": "phrase"
+      },
+      "broad_discovery": {
+        "target_type": "keyword",
+        "match_type": "broad"
+      },
+      "pat_candidates": {
+        "target_type": "asin",
+        "match_type": "product"
+      }
+    },
+    "never_authorizes_external_upload": true
+  },
+  "downstream_eligibility": {
+    "strategy": "conditional",
+    "builder": "conditional",
+    "external_upload": "never_authorized_by_keyword_package",
+    "reasons": [
+      "fixture_evidence"
+    ]
+  },
+  "data_explanation_window": {
+    "obtained_facts": [
+      "three fixture keywords"
+    ],
+    "derived": [
+      "pool assignments"
+    ],
+    "simulated": [],
+    "missing_and_impact": [
+      "not live market data"
+    ],
+    "continue_and_revision": [
+      "replace with a validated current export before live use"
+    ]
+  },
+  "late_data_revision": {
+    "policy": "impact_scoped",
+    "changed_source_ids": [],
+    "changed_record_ids": [],
+    "changed_fields": [],
+    "affected_artifacts": [],
+    "unaffected_artifacts": [],
+    "invalidates_downstream_hashes": true
+  },
+  "acceptance_checks": {
+    "contract_validation": "see automated test"
+  },
+  "_meta": {
+    "generated_at": null,
+    "generator": "builder-regression-fixture",
+    "canonicalization_version": "kwp-c14n-1"
+  }
+}

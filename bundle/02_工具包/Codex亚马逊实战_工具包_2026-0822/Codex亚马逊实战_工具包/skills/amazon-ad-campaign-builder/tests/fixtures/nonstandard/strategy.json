@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "run_id": "RUN-NONSTD-001",
+  "cycle_id": "CYCLE-NONSTD-001",
+  "strategy_id": "STRAT-NONSTANDARD-001",
+  "strategy_version": 1,
+  "strategy_hash": "sha256:strategy-nonstandard-fixture",
+  "run_mode": "demo_direct_run",
+  "entry_mode": "architecture",
+  "market": {"marketplace": "US", "currency": "USD", "timezone": "America/Los_Angeles"},
+  "product": {"product_id": "NONSTD-001", "child_asins": [], "seller_skus": ["DEMO-SKU"], "form": "nonstandard", "form_evidence": [{"source_id": "PROFILE-N1", "fact": "场景和人群入口分散"}], "lifecycle": "new", "lifecycle_evidence": [{"source_id": "PROFILE-N1"}]},
+  "business_goal": {"primary": "stable_orders", "secondary": [], "target_kpis": {"primary": "qualified_queries"}, "guardrails": {}},
+  "unit_economics": {"selling_price": 24.0, "contribution_margin_before_ads": 9.6, "break_even_acos": 0.4, "target_acos": 0.35, "source_id": "DEMO-ECON", "exploration_override": {"confirmed": false}},
+  "budget": {"daily_total": 15.0, "min_campaign_daily_budget": 5.0},
+  "complexity": {"requested": "auto", "evidence_maturity": "limited"},
+  "ad_product_decisions": {
+    "SP": {"capability": {"status": "available", "evidence": ["DEMO"], "missing": []}, "readiness": {"decision": "open", "decision_basis": ["演示策略"], "recommended_scope": [], "reevaluate_when": []}},
+    "SB": {"capability": {"status": "unknown", "evidence": [], "missing": []}, "readiness": {"decision": "defer", "decision_basis": ["演示不启用"], "recommended_scope": [], "reevaluate_when": []}},
+    "SD": {"capability": {"status": "unknown", "evidence": [], "missing": []}, "readiness": {"decision": "defer", "decision_basis": ["演示不启用"], "recommended_scope": [], "reevaluate_when": []}}
+  },
+  "architecture": {
+    "campaign_blueprints": [
+      {"campaign_key": "SP-RES-AUTO", "minimum_complexity": "simple", "required": true, "loss_if_omitted": "失去自动探索", "ad_product": "SP", "role": "res", "primary_goal": "discovery", "kpi": {"primary": "queries"}, "daily_budget_weight": 1, "bidding_strategy": "dynamic_down_only", "placement_adjustments": {"TOS": 0}, "expected_cvr": {"value": 0.08, "clicks": null, "orders": null, "source_type": "third_party", "source_id": "SIF-N1", "window": {}, "metric_semantic": "third_party_estimate"}, "bid_signal": {"value": 0.7, "source_id": "SIF-N1", "requested_action": "hold"}, "effective_bid_factors": {"formula_mode": "multiplicative", "dynamic_multiplier": 1.0, "business_multiplier": 1.0, "audience_multiplier": 1.0}, "ad_groups": [{"ad_group_key": "AG-AUTO", "name": "AG-AUTO", "purpose": "自动探索", "manual_targets": [{"target_id": "AUTO-LOOSE", "target_type": "auto", "expression": "loose_match", "match_type": "auto", "lineage": [{"source_id": "STRAT-NONSTANDARD-001"}]}]}], "success_rule": {}, "stop_or_reduce_rule": {}, "graduation_rule": {}, "rollback_rule": {}, "review_cadence": {}},
+      {"campaign_key": "SP-RES-PHRASE", "minimum_complexity": "simple", "required": true, "loss_if_omitted": "失去场景验证", "ad_product": "SP", "role": "res", "primary_goal": "scenario_validation", "kpi": {"primary": "qualified_clicks"}, "daily_budget_weight": 1, "bidding_strategy": "dynamic_down_only", "placement_adjustments": {"TOS": 0}, "expected_cvr": {"value": 0.08, "source_type": "third_party", "source_id": "SIF-N1", "window": {}, "metric_semantic": "third_party_estimate"}, "bid_signal": {"value": 0.6, "source_id": "SIF-N1", "requested_action": "hold"}, "effective_bid_factors": {"formula_mode": "multiplicative", "dynamic_multiplier": 1.0, "business_multiplier": 1.0, "audience_multiplier": 1.0}, "ad_groups": [{"ad_group_key": "AG-PHRASE", "name": "AG-PHRASE", "purpose": "场景验证", "target_sources": [{"pool": "phrase_scenario", "match_type": "phrase"}]}], "success_rule": {}, "stop_or_reduce_rule": {}, "graduation_rule": {}, "rollback_rule": {}, "review_cadence": {}},
+      {"campaign_key": "SP-RES-BROAD", "minimum_complexity": "simple", "required": false, "loss_if_omitted": "减少词根探索", "ad_product": "SP", "role": "res", "primary_goal": "root_discovery", "kpi": {"primary": "new_queries"}, "daily_budget_weight": 1, "bidding_strategy": "dynamic_down_only", "placement_adjustments": {"TOS": 0}, "expected_cvr": {"value": 0.08, "source_type": "third_party", "source_id": "SIF-N1", "window": {}, "metric_semantic": "third_party_estimate"}, "bid_signal": {"value": 0.5, "source_id": "SIF-N1", "requested_action": "hold"}, "effective_bid_factors": {"formula_mode": "multiplicative", "dynamic_multiplier": 1.0, "business_multiplier": 1.0, "audience_multiplier": 1.0}, "ad_groups": [{"ad_group_key": "AG-BROAD", "name": "AG-BROAD", "purpose": "词根探索", "target_sources": [{"pool": "broad_discovery", "match_type": "broad"}]}], "success_rule": {}, "stop_or_reduce_rule": {}, "graduation_rule": {}, "rollback_rule": {}, "review_cadence": {}},
+      {"campaign_key": "SP-PER-EXACT", "minimum_complexity": "standard", "required": false, "loss_if_omitted": "暂不建立低证据 Exact 收割层", "ad_product": "SP", "role": "per", "primary_goal": "conversion", "kpi": {"primary": "orders"}, "daily_budget_weight": 1, "bidding_strategy": "dynamic_down_only", "placement_adjustments": {"TOS": 0}, "expected_cvr": {"value": 0.08, "source_type": "third_party", "source_id": "SIF-N1", "window": {}, "metric_semantic": "third_party_estimate"}, "bid_signal": {"value": 0.6, "source_id": "SIF-N1", "requested_action": "hold"}, "effective_bid_factors": {"formula_mode": "multiplicative", "dynamic_multiplier": 1.0, "business_multiplier": 1.0, "audience_multiplier": 1.0}, "ad_groups": [{"ad_group_key": "AG-EXACT", "name": "AG-EXACT", "purpose": "待证据收割", "target_sources": [{"pool": "exact", "match_type": "exact"}]}], "success_rule": {}, "stop_or_reduce_rule": {}, "graduation_rule": {}, "rollback_rule": {}, "review_cadence": {}}
+    ],
+    "transfers": []
+  },
+  "source_manifest": [{"source_id": "PROFILE-N1"}, {"source_id": "SIF-N1"}], "source_conflicts": [], "assumptions": [{"id": "DEMO"}], "case_defaults_overrides": {}, "revision": {}
+}

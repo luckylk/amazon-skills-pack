@@ -1,0 +1,17 @@
+{
+  "architecture": {
+    "transfers": [
+      {
+        "transfer_id": "TR-UNSAFE-001",
+        "source_object": {"campaign_key": "SP-RES-AUTO", "target_id": "KW-EXACT-1"},
+        "destination_object": {"campaign_key": "SP-PER-EXACT", "target_id": "KW-EXACT-1"},
+        "destination_status": "planned",
+        "validation_rule": {"metric": "orders_and_traffic_continuity", "success_condition": "strategy_defined"},
+        "validation_evidence": [],
+        "source_negative": {"match_type": "exact", "activate_after": "immediate"},
+        "rollback_rule": {"action": "remove_source_negative"}
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,20 @@
+{
+  "campaign_key": "SP-RES-AUTO",
+  "expected_cvr": {
+    "value": 0.05,
+    "clicks": 5,
+    "orders": 0,
+    "source_type": "amazon_account",
+    "source_id": "REPORT-SMALL-SAMPLE",
+    "window": {"start": "2026-08-01", "end": "2026-08-03"},
+    "metric_semantic": "orders_over_clicks"
+  },
+  "bid_signal": {
+    "value": 0.9,
+    "source_id": "REPORT-SMALL-SAMPLE",
+    "intent_factor": 1.0,
+    "safety_factor": 0.9,
+    "requested_action": "increase"
+  }
+}
+

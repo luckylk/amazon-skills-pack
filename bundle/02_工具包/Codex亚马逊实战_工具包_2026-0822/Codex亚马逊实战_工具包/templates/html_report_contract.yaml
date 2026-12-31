@@ -1,0 +1,279 @@
+schema_version: "1.0"
+name: 沙龙 HTML 报告产物契约
+edition: salon-v2
+updated: "2026-07-29"
+
+purpose: >
+  固定每个阶段该出几份 HTML、叫什么名字、由谁生成、最低达到什么规格。
+  基准取自 2026-07-26 pack_test_v2 已验收合格的产物实测值，下限约为基准的 80%。
+  实测发现：Skill 里写了要求但每次执行都打折扣，尤其在上下文压缩后。
+  因此改为可机检的硬契约 —— 不达标即判不合格，必须换干净窗口重出，不接受口头"已优化"。
+
+generator: github-tabler-html-report
+generator_note: >
+  S1/S2/S3/S4 全部 HTML 统一用这一个 Skill 生成，保证跨阶段风格一致。
+  ⛔ 不得为某一份报告临时另写样式或换生成器。
+
+global_rules:
+  - 每个阶段的 HTML 份数固定，不多出也不少给
+  - **全部 HTML 集中放在 `生成报告/HTML/` 一个目录**，不分散
+  - 多源产物用源标识命名，一眼看出是哪家生成的（见 S2 naming_rule）
+  - 生成 HTML 前必须确认当前会话未发生过上下文压缩；发生过则换干净窗口
+  - 生成后必须自检并把实测数字报给用户，不接受只回"已完成"
+  - 数字不达标就重出，不得写 accepted_*
+  - 布局三条硬规则（generator §4.0）必须全过
+  - 超 30 行的表默认折叠（generator §4.4）
+
+# ─────────────────────────────────────────────
+reports:
+
+  S1:
+    count: 1
+    items:
+      - id: s1_feasibility
+        file: "生成报告/HTML/阶段_S1_选品可行性研究报告.html"
+        title: S1 选品可行性综合报告
+        summary: 汇总 S1 全部数据的唯一一份综合报告
+        sources:
+          - 生成报告/阶段_S1_选品可行性研究报告.md
+          - 生成报告/01_市场穿透报告.md
+          - 生成报告/01_product_profile.yaml
+          - 生成报告/02_1688供应商短名单.md
+          - 生成报告/03_product_facts.yaml
+          - 生成报告/03B_供应商数据合并与复算.md
+          - 生成报告/04_IP风险排查与专利分析.md
+          - 生成报告/04_compliance_blacklist.yaml
+          - 生成报告/decision_record_S1.yaml
+        baseline_20260726:
+          size_kb: 92
+          section: 38
+          table: 31
+          svg: 3
+          kpi: 7
+          bar: 7
+        minimum:
+          size_kb: 70
+          section: 30
+          table: 24
+          svg: 3
+          kpi: 5
+          bar: 5
+        must_contain:
+          - 数据解释窗口（已抓事实 / AI推导 / 待补充 分开标）
+          - 本步资料注入逐文件展开
+          - L2 成本瀑布逐项可核对
+          - 最晚下单日反推时间轴
+          - Top15 完整竞品详情
+          - VOC 与评论证据
+          - 供应商事实与页面边界
+          - 包装形态财务敏感性
+          - 首批备货方案
+          - IP 与合规决策
+          - acceptance_checks
+          - 推荐续跑口令
+
+  S2:
+    count: "N + 1"
+    count_rule: >
+      词库 HTML 的份数 = 实际导入的词表源数（关键词导出/ 下有文件的目录数），
+      每源一份、各自独立；文案 HTML 固定 1 份。
+      三家都导 → 3 份词库 + 1 份文案 = 4 份；只导 SIF → 1 + 1 = 2 份。
+    note: >
+      词库与文案不合并。多源时词库也不合并 —— 三条平行独立线，
+      各跑各的 Skill、各出各的报告，让学员看到「我用的那家长什么样」。
+      下游（场景库/文案/S3/S4）只消费用户指定的那一条，见 keyword_export_manifest.downstream_line。
+    # 命名规则：编号 + 源标识 + 产品词库。源标识在前，一眼看出是哪家生成的。
+    naming_rule: "06_<源标识>_产品词库.html —— 源标识用中文短名：SIF / 卖家精灵 / 西柚"
+    multi_source_routing:
+      "关键词导出/SIF/":      {skill: amazon-sif-keyword-research,          html: "生成报告/HTML/06_SIF_产品词库.html",      mcp: sif}
+      "关键词导出/卖家精灵/":  {skill: amazon-sellersprite-keyword-research, html: "生成报告/HTML/06_卖家精灵_产品词库.html", mcp: sellersprite}
+      "关键词导出/西柚找词/":  {skill: amazon-xiyou-keyword-research,        html: "生成报告/HTML/06_西柚_产品词库.html",     mcp: xydc}
+      "多源差异对照":          {source: 06C_三源关键词差异对照.md,           html: "生成报告/HTML/06C_三源差异对照.html"}
+    multi_source_rules:
+      - 目录有文件就必须跑，不得因为跑了一家就跳过另两家
+      - 每条线各自探测各自的 MCP（不共用），装了自动补数
+      - ⛔ 不得合并成一张表，不得取平均，不得选"更准的数"
+      - ⛔ MCP 补数不得覆盖 Excel 原值，并列呈现标来源与时间窗
+      - 每份词库 HTML 的 minimum 指标相同，见下方 s2_keywords
+      - ⭐ 多源时**必须额外产出 `06C_三源关键词差异对照.md`**，见下方 required_when_multi_source
+
+    # 多源时的必要产物（2026-07-29 实测证明其价值高于任何单家词库报告）
+    required_when_multi_source:
+      file: "生成报告/06C_三源关键词差异对照.md"
+      why: >
+        单看某一家的词库报告，看不出数据源本身的问题。
+        实测这份报告发现了两件只有并列才能发现的事：
+        ① SIF 与西柚在 ABA排名 / Top3点击 / Top3转化 三组字段上**逐位完全相同**
+           → 说明共享上游，**实际只有 2 条独立指标线，不是 3 条**
+           → 推翻了"配三家就有三重验证"的直觉
+        ② 西柚五个核心词的 CPC 建议竞价全为 $0.30 但各自范围不同
+           → 疑似档位化/取整，**该值不可作为逐词最终竞价**
+      must_answer:
+        - "搜索量差多少倍，是什么口径差异（周/月、搜索量/流量总和/搜索人数）"
+        - "CPC 差多少倍，能否判定谁更准（答案通常是不能，只能判口径不同）"
+        - "各源之间是否同源 —— 逐字段核验五个核心词，判定实际有几条独立线"
+        - "同一个词在各源相关性相反时，会不会进入不同池"
+        - "某源独有的经济性字段（ACOS/CPA/预算）能否单独支持出价"
+        - "换主线的影响面清单（只列不执行）"
+      hard_rules:
+        - ⛔ 不得取中位数、不得择优、不得生成"统一搜索量"
+        - ⛔ 判定同源只能说"字段级非独立"，不得断言是转售还是共同公共上游
+        - ✅ 同源的源仍要保留 —— 它可能有独有观察能力（如西柚的页内位置/流量份额/滚动率）
+    items:
+      - id: s2_keywords
+        file: "生成报告/HTML/06_<源标识>_产品词库.html"
+        title: S2 产品词库报告（每源一份）
+        summary: 清洗后的完整词库，含六维标注、分池、MCP 补数
+        sources:
+          - 生成报告/06_关键词库报告.md
+          - 生成报告/keyword_package.yaml
+          - 生成报告/06_cleaned_sif_keywords.csv
+          - 生成报告/06B_场景库.yaml
+          - 生成报告/06A_合规并集.yaml
+          - 生成报告/06_keyword_data_source_log.yaml
+        mcp_rule: >
+          若 SIF/Sorftime MCP 可用，补数结果必须先写进 06_关键词库报告.md，
+          再由 md 进入 HTML；不得只在 HTML 里出现而 md 里没有。
+          判 MCP unavailable 前必须真实调用一次并附错误信息。
+        baseline_20260726:
+          size_kb: 421
+          section: 14
+          kpi: 21
+          bar: 10
+          svg: 3
+          table: 15
+          details: 2
+        minimum:
+          size_kb: 300
+          section: 12
+          kpi: 16
+          bar: 8
+          svg: 3
+          table: 12
+        # ⭐ 2026-08-01 起：格式必须照 templates/keyword_report_layout.md
+        # 基准文件：7·18沙龙现场资料/4-案例标准答案/Listing/SIF 关键词/sif_keyword_cleaning_report.html
+        layout_basis: templates/keyword_report_layout.md
+        layout_basis_rule: >
+          ⛔ 只允许在基准骨架上增加数据，不允许改变格式表达方式。
+          十三节骨架的名称与顺序不许改；章节名不带数字编号；
+          标题必须带「{原始词数} → {保留词数} 词」；
+          六维分析必须拆成 D1–D6 六张小表；
+          除三张逐词表外，汇总表不许超过 5 列，且必须有「判断/判定/处理」列。
+          出完逐条走 keyword_report_layout.md 第六节的自检清单。
+        # ⛔ 2026-07-30 反转：details 从「下限 5」改成「上限 2」
+        # 原规则「每个词池独立折叠」是错的 —— 实测生成了 15 个折叠，
+        # 而且把全量 1,111 词表整个藏进折叠，报告变成「md 的包装」而非「给人看的报告」。
+        # 对照 07-25 那份：0 折叠、2,686 行表格全平铺，可读性明显更好。
+        maximum:
+          details: 2      # 只允许「全量词表」和「原始 md 证据」各一个
+        layout_rules:
+          - ⛔ 元信息不得前置。渲染边界 / 来源边界 / 阅读方式 / 原始前言
+            这类「关于这份报告的说明」一律沉到文末，正文第一屏必须是业务结论。
+          - ⛔ 章节标题必须带结论，不得用「1. 2. 3.」纯编号。
+            ✅「结论：先打结构词，不借跨品类流量」
+            ❌「1. 结论与 S2 闸门」—— 看标题不知道结论是什么。
+          - ⛔ 除「全量词表」外，任何数据表不得放进 <details>。
+            观察词、隔离词、分池明细、Exact-P1 全部平铺，翻下去就能看到。
+          - ⭐ 全量词表允许折叠（行数大），但 summary 必须写明行数，
+            例如「展开全量 1,111 词清洗表」，⛔ 不许写成「展开本节证据」。
+          - ⛔ 不得为每一节都配一个「展开冻结 Markdown 的本节证据」折叠。
+            需要可追溯就在文末放一个整体 md 折叠，不要逐节铺。
+        table_rows_rule: >
+          全量词表的 <tr> 行数必须等于「标准化去重后的词数」（数量守恒延伸到 HTML 层）。
+          实测反例：md 里 1,110 词，HTML 只渲染出 1,242 行总量（含所有表），
+          说明大量词根本没进 HTML —— 这种情况判不合格。
+        must_contain:
+          - 清洗数量守恒表（原始 / 去重 / 各池 / 最终）
+          - 六维 D1–D6 分布
+          - 分池明细（Listing / Exact / Phrase / Broad / Negative / Brand）
+          - 场景库卡片
+          - 合规并集说明
+          - MCP 补数状态与调用记录
+          - 全量词表（默认折叠，摘要层平铺 Top 20）
+          - 下载完整 CSV 入口
+
+      - id: s2_listing
+        file: "生成报告/HTML/07_Listing文案.html"
+        title: S2 Listing 文案报告
+        summary: 九段文案 + 转化蓝图 + 埋词与合规核验
+        sources:
+          - 生成报告/07_Listing文案.md
+          - 生成报告/07A_Listing转化蓝图.yaml
+          - 生成报告/07B_Listing校验输入.json
+          - 生成报告/07C_Listing校验结果.json
+          - 生成报告/07_listing_bullet_ledger.yaml
+        baseline_20260726:
+          size_kb: 51
+          section: 15
+          bar: 30
+          table: 20
+          details: 3
+          svg: 0
+        minimum:
+          size_kb: 40
+          section: 12
+          bar: 24
+          table: 16
+          details: 3
+        must_contain:
+          - 九段文案全文（Title / 五点 / 描述 / ST / 后台字段）
+          - 买家疑问 → 信息部署映射（information_deployment 不得为空）
+          - 每段的埋词来源与搜索量
+          - 字节数校验（Title / ST / Bullet 各自上限）
+          - 黑名单命中扫描结果
+          - blocked_claim 回避说明
+          - visual_brief（给 S3 的图位交接）
+
+  S3:
+    count: 1
+    items:
+      - id: s3_visual
+        file: "生成报告/HTML/阶段_S3_视觉方案.html"
+        title: S3 视觉方案报告
+        summary: 视觉基准学习 + 主副图方案 + A+ 方案 + 视频分镜
+        minimum:
+          size_kb: 60
+          section: 15
+          table: 10
+          details: 3
+        must_contain:
+          - 6 个参考 ASIN 的视觉基准学习结论
+          - 每张出图指令指向具体垫图编号
+          - asset_manifest 状态（ready / blocked_* / generated）
+          - 垫图来源优先级说明（厂家提供 > 1688抓取 > 报价单内嵌）
+
+  S4:
+    count: 1
+    items:
+      - id: s4_ads
+        file: "生成报告/HTML/阶段_S4_广告架构.html"
+        title: S4 广告架构报告
+        summary: 分型判断 + 架构 + Bulk 表 + 跑数诊断口径
+        minimum:
+          size_kb: 50
+          section: 12
+          table: 12
+          bar: 8
+        must_contain:
+          - 分型判断的理由与触发数值
+          - 广告架构树
+          - Bulk 表预览（默认折叠）
+          - 否定词池
+          - 跑数后的诊断口径
+
+# ─────────────────────────────────────────────
+self_check_command: |
+  # 生成后必须跑这个并把结果报给用户
+  f=<HTML路径>
+  echo "size:$(( $(stat -c%s $f)/1024 ))KB  section:$(grep -o '<section' $f|wc -l)  \
+  kpi:$(grep -o 'class="kpi\|stat-card' $f|wc -l)  details:$(grep -o '<details' $f|wc -l)  \
+  bar:$(grep -o 'barrow\|bar-fill\|barfill' $f|wc -l)  svg:$(grep -o '<svg' $f|wc -l)  \
+  table:$(grep -o '<table' $f|wc -l)"
+
+failure_policy: >
+  任一指标低于 minimum → 该阶段 HTML 判不合格。
+  处理顺序：① 确认是否发生过上下文压缩 → 是则换干净窗口重出；
+  ② 对照 must_contain 逐条检查缺了哪些章节；
+  ③ 重出后再次自检报数。
+  ⛔ 不得以"内容已足够""数据以文字为主"为由跳过；
+  ⛔ 不得在指标不达标时写 accepted_* 或 complete_for_demo。

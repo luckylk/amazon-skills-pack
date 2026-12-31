@@ -1,0 +1,6 @@
+{
+  "path": ["campaigns", 0, "daily_budget"],
+  "delta": 0.01,
+  "expected_error": "PLAN_HASH_MISMATCH"
+}
+
